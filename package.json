@@ -1,0 +1,79 @@
+{
+  "name": "family-cook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "家庭菜谱微信小程序（Family Cook）",
+  "scripts": {
+    "dev:weapp": "taro build --type weapp --watch",
+    "build:weapp": "taro build --type weapp",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" \"config/**/*.ts\" --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"config/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"config/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.29.7",
+    "@tarojs/components": "4.2.0",
+    "@tarojs/helper": "4.2.0",
+    "@tarojs/plugin-framework-react": "4.2.0",
+    "@tarojs/plugin-platform-weapp": "4.2.0",
+    "@tarojs/react": "4.2.0",
+    "@tarojs/runtime": "4.2.0",
+    "@tarojs/shared": "4.2.0",
+    "@tarojs/taro": "4.2.0",
+    "@weapp-core/escape": "^8.0.0",
+    "@weapp-tailwindcss/merge": "^2.2.3",
+    "@weapp-tailwindcss/runtime": "^0.1.6",
+    "clsx": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-react": "^7.29.7",
+    "@tarojs/cli": "4.2.0",
+    "@tarojs/vite-runner": "4.2.0",
+    "@types/node": "^20.19.0",
+    "@types/react": "^18.3.20",
+    "@vitejs/plugin-react": "^4.3.4",
+    "babel-preset-taro": "4.2.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-config-taro": "4.2.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "postcss": "^8.5.15",
+    "prettier": "^3.5.3",
+    "react-refresh": "^0.18.0",
+    "tailwindcss": "^4.3.3",
+    "terser": "^5.48.0",
+    "typescript": "^5.8.3",
+    "vite": "^4.5.14",
+    "vitest": "^1.6.1",
+    "weapp-tailwindcss": "^5.5.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{css,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@swc/core",
+      "@tarojs/binding",
+      "@tarojs/cli",
+      "esbuild"
+    ]
+  }
+}

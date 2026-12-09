@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@source "./**/*.{ts,tsx}";
+
+@theme {
+  --color-kitchen-bg: #faf7f2;
+  --color-kitchen-surface: #ffffff;
+  --color-kitchen-ink: #1f1a17;
+  --color-kitchen-muted: #6f655e;
+  --color-kitchen-accent: #c85a2b;
+  --color-kitchen-border: #ece5dc;
+}
