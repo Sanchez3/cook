@@ -2,10 +2,16 @@
 @source "./**/*.{ts,tsx}";
 
 @theme {
-  --color-kitchen-bg: #faf7f2;
+  --color-kitchen-bg: #f7f3ec;
   --color-kitchen-surface: #ffffff;
-  --color-kitchen-ink: #1f1a17;
-  --color-kitchen-muted: #6f655e;
-  --color-kitchen-accent: #c85a2b;
-  --color-kitchen-border: #ece5dc;
+  --color-kitchen-ink: #1e1916;
+  --color-kitchen-muted: #786d65;
+  --color-kitchen-accent: #d3542a;
+  --color-kitchen-accent-soft: #fff1eb;
+  --color-kitchen-border: #ece4d8;
+}
+
+page {
+  background-color: #f7f3ec;
+  color: #1e1916;
 }

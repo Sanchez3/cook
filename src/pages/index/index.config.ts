@@ -1,3 +1,3 @@
 export default definePageConfig({
-  navigationBarTitleText: '我家菜谱',
+  navigationBarTitleText: '硫酸菜谱',
 })

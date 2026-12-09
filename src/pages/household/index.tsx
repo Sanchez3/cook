@@ -13,7 +13,7 @@ export default function HouseholdPage() {
   const [household, setHousehold] = useState<Household | null>(null)
   const [members, setMembers] = useState<Member[]>([])
   const [mode, setMode] = useState<'create' | 'join'>('create')
-  const [householdName, setHouseholdName] = useState('我家厨房')
+  const [householdName, setHouseholdName] = useState('硫酸菜谱')
   const [inviteCode, setInviteCode] = useState('')
   const [nickname, setNickname] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -38,7 +38,7 @@ export default function HouseholdPage() {
   useShareAppMessage(() => ({
     title: household
       ? `加入「${household.name}」，邀请码：${household.inviteCode}`
-      : '一起记录我家菜谱',
+      : '一起记录硫酸菜谱',
     path: '/pages/household/index',
   }))
 
@@ -94,7 +94,7 @@ export default function HouseholdPage() {
     const modal = await Taro.showModal({
       title: '退出当前家庭',
       content: '退出后你可以创建新家庭，或凭邀请码加入其他家庭。',
-      confirmColor: '#c85a2b',
+      confirmColor: '#d3542a',
     })
     if (!modal.confirm) {
       return
@@ -116,106 +116,111 @@ export default function HouseholdPage() {
     <View className="min-h-screen bg-kitchen-bg p-4 text-kitchen-ink">
       {household ? (
         <View className="flex flex-col gap-4">
-          <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-5">
-            <Text className="block text-xs text-kitchen-muted">当前家庭空间</Text>
+          <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+            <Text className="block text-xs font-medium text-kitchen-muted">当前家庭空间</Text>
             <Text className="mt-1 block text-2xl font-bold text-kitchen-ink">{household.name}</Text>
 
-            <View className="mt-4 flex items-center justify-between rounded-xl bg-kitchen-bg px-4 py-3">
+            <View className="mt-4 flex items-center justify-between rounded-2xl bg-kitchen-bg px-4 py-3.5">
               <View>
-                <Text className="block text-xs text-kitchen-muted">家庭邀请码</Text>
-                <Text userSelect className="mt-0.5 block text-xl font-bold tracking-widest">
+                <Text className="block text-xs text-kitchen-muted">6 位家庭邀请码</Text>
+                <Text userSelect className="mt-1 block text-2xl font-bold tracking-widest">
                   {household.inviteCode}
                 </Text>
               </View>
               <View
-                className="flex min-h-[40px] items-center rounded-xl bg-kitchen-accent px-4 active:opacity-80"
+                className="flex h-10 items-center rounded-full bg-kitchen-accent px-4 shadow-xs active:opacity-80"
                 onClick={() => void copyInviteCode()}
               >
-                <Text className="text-xs font-medium text-white">复制邀请码</Text>
+                <Text className="text-xs font-semibold text-white">复制邀请码</Text>
               </View>
             </View>
 
             <Button
               openType="share"
-              className="mt-3 flex min-h-[44px] items-center justify-center rounded-xl border border-kitchen-border bg-kitchen-surface text-sm font-medium text-kitchen-ink"
+              className="mt-3.5 flex h-11 items-center justify-center rounded-2xl bg-kitchen-bg text-sm font-semibold text-kitchen-ink"
             >
               转发邀请给家人
             </Button>
           </View>
 
-          <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
-            <Text className="block text-sm font-semibold text-kitchen-ink">
+          <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+            <Text className="block text-sm font-bold text-kitchen-ink">
               家庭成员（{members.length} 人）
             </Text>
-            <View className="mt-3 flex flex-col gap-2">
+            <View className="mt-3 flex flex-col">
               {members.map((item) => (
                 <View
                   key={item.id}
-                  className="flex min-h-[44px] items-center justify-between border-b border-kitchen-border py-2"
+                  className="flex h-12 items-center justify-between border-b border-kitchen-border/70"
                 >
-                  <Text className="text-sm font-medium text-kitchen-ink">{item.nickname}</Text>
-                  <Text className="text-xs text-kitchen-muted">家庭成员</Text>
+                  <View className="flex items-center gap-2.5">
+                    <View className="flex h-8 w-8 items-center justify-center rounded-full bg-kitchen-accent-soft">
+                      <Text className="text-xs font-bold text-kitchen-accent">
+                        {item.nickname.slice(0, 1)}
+                      </Text>
+                    </View>
+                    <Text className="text-sm font-semibold text-kitchen-ink">{item.nickname}</Text>
+                  </View>
+                  <Text className="text-xs text-kitchen-muted">共同编辑</Text>
                 </View>
               ))}
             </View>
           </View>
 
           <View
-            className="mt-2 flex min-h-[44px] items-center justify-center rounded-xl border border-kitchen-border bg-kitchen-surface active:opacity-75"
+            className="mt-1 flex h-12 items-center justify-center rounded-2xl bg-kitchen-surface shadow-sm active:opacity-75"
             onClick={() => void handleLeave()}
           >
             <Text className="text-sm font-medium text-rose-700">退出当前家庭</Text>
           </View>
         </View>
       ) : (
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-5">
-          <View className="flex gap-2">
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+          <View className="flex rounded-2xl bg-kitchen-bg p-1">
             <View
-              className={`flex min-h-[44px] flex-1 items-center justify-center rounded-xl ${
+              className={`flex h-10 flex-1 items-center justify-center rounded-xl ${
                 mode === 'create'
-                  ? 'bg-kitchen-accent text-white'
-                  : 'bg-kitchen-bg text-kitchen-muted'
+                  ? 'bg-kitchen-surface font-semibold text-kitchen-ink shadow-xs'
+                  : 'text-kitchen-muted'
               }`}
               onClick={() => setMode('create')}
             >
-              <Text className="text-sm font-medium">创建家庭</Text>
+              <Text className="text-sm">创建家庭</Text>
             </View>
             <View
-              className={`flex min-h-[44px] flex-1 items-center justify-center rounded-xl ${
+              className={`flex h-10 flex-1 items-center justify-center rounded-xl ${
                 mode === 'join'
-                  ? 'bg-kitchen-accent text-white'
-                  : 'bg-kitchen-bg text-kitchen-muted'
+                  ? 'bg-kitchen-surface font-semibold text-kitchen-ink shadow-xs'
+                  : 'text-kitchen-muted'
               }`}
               onClick={() => setMode('join')}
             >
-              <Text className="text-sm font-medium">加入家庭</Text>
+              <Text className="text-sm">加入家庭</Text>
             </View>
           </View>
 
           {mode === 'create' ? (
             <View className="mt-5 flex flex-col gap-4">
               <View>
-                <Text className="block text-xs font-semibold text-kitchen-muted">家庭名称</Text>
+                <Text className="block text-xs font-bold text-kitchen-muted">家庭名称</Text>
                 <Input
-                  className="mt-1.5 min-h-[44px] rounded-xl bg-kitchen-bg px-3 text-sm text-kitchen-ink"
-                  placeholder="例如：我家厨房"
+                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
+                  placeholder="例如：硫酸菜谱"
                   value={householdName}
                   onInput={(e) => setHouseholdName(e.detail.value)}
                 />
               </View>
               <View>
-                <Text className="block text-xs font-semibold text-kitchen-muted">
-                  你在家里的称呼
-                </Text>
+                <Text className="block text-xs font-bold text-kitchen-muted">你在家里的称呼</Text>
                 <Input
-                  className="mt-1.5 min-h-[44px] rounded-xl bg-kitchen-bg px-3 text-sm text-kitchen-ink"
+                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
                   placeholder="例如：爸爸、妈妈、主厨"
                   value={nickname}
                   onInput={(e) => setNickname(e.detail.value)}
                 />
               </View>
               <View
-                className="mt-2 flex min-h-[48px] items-center justify-center rounded-xl bg-kitchen-accent active:opacity-80"
+                className="mt-2 flex h-12 items-center justify-center rounded-2xl bg-kitchen-accent shadow-sm active:opacity-85"
                 onClick={() => void handleCreate()}
               >
                 <Text className="text-sm font-semibold text-white">
@@ -226,11 +231,9 @@ export default function HouseholdPage() {
           ) : (
             <View className="mt-5 flex flex-col gap-4">
               <View>
-                <Text className="block text-xs font-semibold text-kitchen-muted">
-                  6 位家庭邀请码
-                </Text>
+                <Text className="block text-xs font-bold text-kitchen-muted">6 位家庭邀请码</Text>
                 <Input
-                  className="mt-1.5 min-h-[44px] rounded-xl bg-kitchen-bg px-3 text-base tracking-widest text-kitchen-ink"
+                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-base font-bold tracking-widest text-kitchen-ink"
                   placeholder="例如：HOME88"
                   maxlength={8}
                   value={inviteCode}
@@ -238,18 +241,16 @@ export default function HouseholdPage() {
                 />
               </View>
               <View>
-                <Text className="block text-xs font-semibold text-kitchen-muted">
-                  你在家里的称呼
-                </Text>
+                <Text className="block text-xs font-bold text-kitchen-muted">你在家里的称呼</Text>
                 <Input
-                  className="mt-1.5 min-h-[44px] rounded-xl bg-kitchen-bg px-3 text-sm text-kitchen-ink"
+                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
                   placeholder="例如：家人、帮厨"
                   value={nickname}
                   onInput={(e) => setNickname(e.detail.value)}
                 />
               </View>
               <View
-                className="mt-2 flex min-h-[48px] items-center justify-center rounded-xl bg-kitchen-accent active:opacity-80"
+                className="mt-2 flex h-12 items-center justify-center rounded-2xl bg-kitchen-accent shadow-sm active:opacity-85"
                 onClick={() => void handleJoin()}
               >
                 <Text className="text-sm font-semibold text-white">

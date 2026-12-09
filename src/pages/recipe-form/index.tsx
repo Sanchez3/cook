@@ -173,7 +173,7 @@ export default function RecipeFormPage() {
         Taro.showToast({ title: '已更新菜谱', icon: 'success' })
       } else {
         await createRecipe(validation.value)
-        Taro.showToast({ title: '已记入我家菜谱', icon: 'success' })
+        Taro.showToast({ title: '已记入菜谱库', icon: 'success' })
       }
       void Taro.navigateBack()
     } catch (err) {
@@ -190,10 +190,10 @@ export default function RecipeFormPage() {
     <View className="min-h-screen bg-kitchen-bg px-4 pt-4 pb-28 text-kitchen-ink">
       <View className="flex flex-col gap-4">
         {/* 菜名（唯一必填） */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
-          <Text className="block text-xs font-semibold text-kitchen-muted">菜名（必填）</Text>
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+          <Text className="block text-xs font-bold text-kitchen-accent">菜名（唯一必填）</Text>
           <Input
-            className="mt-2 min-h-[44px] border-b border-kitchen-border text-lg font-bold text-kitchen-ink"
+            className="mt-2 h-12 border-b border-kitchen-border text-xl font-bold text-kitchen-ink"
             placeholder="例如：王刚版红烧肉、电饭煲焖鸡"
             placeholderClass="text-kitchen-muted font-normal"
             value={title}
@@ -202,77 +202,94 @@ export default function RecipeFormPage() {
         </View>
 
         {/* 原视频来源（整段口令粘贴） */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-center justify-between">
-            <Text className="text-xs font-semibold text-kitchen-muted">原视频来源（可选）</Text>
+            <Text className="text-xs font-bold text-kitchen-muted">原视频来源（可选）</Text>
             <View
-              className="rounded-lg bg-kitchen-bg px-3 py-1.5 active:opacity-75"
+              className="flex h-8 items-center rounded-full bg-kitchen-accent-soft px-3 active:opacity-75"
               onClick={() => void handlePasteSource()}
             >
-              <Text className="text-xs font-medium text-kitchen-accent">一键粘贴剪贴板</Text>
+              <Text className="text-xs font-semibold text-kitchen-accent">一键粘贴剪贴板</Text>
             </View>
           </View>
           <Textarea
-            className="mt-2 w-full rounded-xl bg-kitchen-bg p-3 text-sm text-kitchen-ink"
+            className="mt-3 min-h-20 w-full rounded-2xl bg-kitchen-bg p-3.5 text-sm leading-relaxed text-kitchen-ink"
             autoHeight
             placeholder="直接粘贴抖音、B站、小红书或下厨房分享口令，自动识别平台"
             value={sourceRawText}
             onInput={(e) => setSourceRawText(e.detail.value)}
           />
           {parsedSource ? (
-            <Text className="mt-2 block text-xs text-emerald-700">
-              已识别平台：{SOURCE_PLATFORM_LABELS[parsedSource.platform]}
+            <Text className="mt-2 block text-xs font-medium text-emerald-700">
+              ✓ 已识别平台：{SOURCE_PLATFORM_LABELS[parsedSource.platform]}
               {parsedSource.url ? '（已提取链接）' : ''}
             </Text>
           ) : null}
         </View>
 
-        {/* 成品图 */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
-          <Text className="block text-xs font-semibold text-kitchen-muted">成品封面图（可选）</Text>
+        {/* 成品封面图 */}
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+          <Text className="block text-xs font-bold text-kitchen-muted">成品封面图（可选）</Text>
           {coverFileId ? (
-            <View className="mt-3 flex flex-col gap-2">
-              <Image src={coverFileId} mode="aspectFill" className="h-44 w-full rounded-xl" />
-              <View className="flex gap-2">
+            <View className="mt-3 flex flex-col gap-3">
+              <Image src={coverFileId} mode="aspectFill" className="h-44 w-full rounded-2xl" />
+              <View className="flex gap-3">
                 <View
-                  className="flex min-h-[40px] flex-1 items-center justify-center rounded-xl border border-kitchen-border active:opacity-75"
+                  className="flex h-10 flex-1 items-center justify-center rounded-xl bg-kitchen-bg active:opacity-75"
                   onClick={() => void handleChooseCover()}
                 >
-                  <Text className="text-xs text-kitchen-ink">更换图片</Text>
+                  <Text className="text-xs font-medium text-kitchen-ink">更换图片</Text>
                 </View>
                 <View
-                  className="flex min-h-[40px] items-center justify-center rounded-xl border border-kitchen-border px-4 active:opacity-75"
+                  className="flex h-10 items-center justify-center rounded-xl bg-kitchen-bg px-5 active:opacity-75"
                   onClick={() => setCoverFileId(undefined)}
                 >
-                  <Text className="text-xs text-rose-700">移除</Text>
+                  <Text className="text-xs font-medium text-rose-700">移除</Text>
                 </View>
               </View>
             </View>
           ) : (
             <View
-              className="mt-3 flex min-h-[48px] items-center justify-center rounded-xl border border-dashed border-stone-300 bg-kitchen-bg active:opacity-75"
+              className="mt-3 flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-stone-300 bg-kitchen-bg active:opacity-75"
               onClick={() => void handleChooseCover()}
             >
-              <Text className="text-sm text-kitchen-muted">+ 拍照或从相册选择成品图</Text>
+              <Text className="text-xl">📷</Text>
+              <Text className="text-xs text-kitchen-muted">拍照或从相册选择成品图</Text>
             </View>
           )}
         </View>
 
         {/* 状态、分类与标签 */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
-          <Text className="block text-xs font-semibold text-kitchen-muted">菜谱状态</Text>
-          <View className="mt-2 flex gap-2">
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+          <Text className="block text-xs font-bold text-kitchen-muted">菜谱状态</Text>
+          <View className="mt-2.5 flex gap-2">
             {RECIPE_STATUS_OPTIONS.map((item) => {
               const active = status === item.value
               return (
                 <View
                   key={item.value}
-                  className={`flex min-h-[40px] flex-1 items-center justify-center rounded-xl active:opacity-80 ${
-                    active
-                      ? 'bg-kitchen-accent text-white'
-                      : 'border border-kitchen-border bg-kitchen-bg text-kitchen-muted'
+                  className={`flex h-10 flex-1 items-center justify-center rounded-2xl active:opacity-80 ${
+                    active ? 'bg-kitchen-accent text-white' : 'bg-kitchen-bg text-kitchen-muted'
                   }`}
                   onClick={() => setStatus(item.value)}
+                >
+                  <Text className="text-xs font-semibold">{item.label}</Text>
+                </View>
+              )
+            })}
+          </View>
+
+          <Text className="mt-5 block text-xs font-bold text-kitchen-muted">分类（可选）</Text>
+          <View className="mt-2.5 flex flex-wrap gap-2">
+            {CATEGORY_OPTIONS.map((item) => {
+              const active = category === item.value
+              return (
+                <View
+                  key={item.value}
+                  className={`flex h-9 items-center rounded-full px-3.5 active:opacity-80 ${
+                    active ? 'bg-kitchen-ink text-white' : 'bg-kitchen-bg text-kitchen-muted'
+                  }`}
+                  onClick={() => setCategory(active ? undefined : item.value)}
                 >
                   <Text className="text-xs font-medium">{item.label}</Text>
                 </View>
@@ -280,52 +297,32 @@ export default function RecipeFormPage() {
             })}
           </View>
 
-          <Text className="mt-4 block text-xs font-semibold text-kitchen-muted">分类（可选）</Text>
-          <View className="mt-2 flex flex-wrap gap-2">
-            {CATEGORY_OPTIONS.map((item) => {
-              const active = category === item.value
-              return (
-                <View
-                  key={item.value}
-                  className={`flex min-h-[36px] items-center rounded-xl px-3 active:opacity-80 ${
-                    active
-                      ? 'bg-kitchen-ink text-white'
-                      : 'border border-kitchen-border bg-kitchen-bg text-kitchen-muted'
-                  }`}
-                  onClick={() => setCategory(active ? undefined : item.value)}
-                >
-                  <Text className="text-xs">{item.label}</Text>
-                </View>
-              )
-            })}
-          </View>
-
-          <Text className="mt-4 block text-xs font-semibold text-kitchen-muted">标签（可选）</Text>
-          <View className="mt-2 flex gap-2">
+          <Text className="mt-5 block text-xs font-bold text-kitchen-muted">标签（可选）</Text>
+          <View className="mt-2.5 flex gap-2">
             <Input
-              className="min-h-[40px] flex-1 rounded-xl bg-kitchen-bg px-3 text-sm text-kitchen-ink"
+              className="h-11 flex-1 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
               placeholder="输入标签如：下饭、15分钟"
               value={tagInput}
               onInput={(e) => setTagInput(e.detail.value)}
               onConfirm={addTag}
             />
             <View
-              className="flex min-h-[40px] items-center justify-center rounded-xl bg-stone-200 px-4 active:opacity-75"
+              className="flex h-11 items-center justify-center rounded-2xl bg-kitchen-ink px-5 active:opacity-80"
               onClick={addTag}
             >
-              <Text className="text-xs font-medium text-kitchen-ink">添加</Text>
+              <Text className="text-xs font-semibold text-white">添加</Text>
             </View>
           </View>
           {tags.length > 0 ? (
-            <View className="mt-2.5 flex flex-wrap gap-2">
+            <View className="mt-3 flex flex-wrap gap-2">
               {tags.map((tag) => (
                 <View
                   key={tag}
-                  className="flex items-center gap-1 rounded-lg bg-stone-100 px-2.5 py-1 active:opacity-75"
+                  className="flex h-8 items-center gap-1.5 rounded-full bg-kitchen-bg px-3 active:opacity-75"
                   onClick={() => removeTag(tag)}
                 >
-                  <Text className="text-xs text-kitchen-ink">#{tag}</Text>
-                  <Text className="text-xs text-kitchen-muted">×</Text>
+                  <Text className="text-xs font-medium text-kitchen-ink">#{tag}</Text>
+                  <Text className="text-xs text-kitchen-muted">✕</Text>
                 </View>
               ))}
             </View>
@@ -333,19 +330,19 @@ export default function RecipeFormPage() {
         </View>
 
         {/* 结构化食材 */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-center justify-between">
-            <Text className="text-xs font-semibold text-kitchen-muted">食材清单（可选）</Text>
+            <Text className="text-xs font-bold text-kitchen-muted">食材清单（可选）</Text>
             <View
-              className="rounded-lg bg-kitchen-bg px-3 py-1.5 active:opacity-75"
+              className="flex h-8 items-center rounded-full bg-kitchen-accent-soft px-3 active:opacity-75"
               onClick={() => addIngredientRow('main')}
             >
-              <Text className="text-xs font-medium text-kitchen-accent">+ 加一项食材</Text>
+              <Text className="text-xs font-semibold text-kitchen-accent">+ 加一项食材</Text>
             </View>
           </View>
           <View className="mt-3 flex flex-col gap-3">
             {ingredients.map((item, idx) => (
-              <View key={idx} className="rounded-xl bg-kitchen-bg p-3">
+              <View key={idx} className="rounded-2xl bg-kitchen-bg p-3.5">
                 <View className="flex items-center justify-between gap-2">
                   <View className="flex gap-1.5">
                     {INGREDIENT_GROUP_OPTIONS.map((groupOpt) => {
@@ -353,34 +350,34 @@ export default function RecipeFormPage() {
                       return (
                         <View
                           key={groupOpt.value}
-                          className={`rounded-lg px-2.5 py-1 ${
+                          className={`flex h-7 items-center rounded-full px-3 ${
                             active ? 'bg-kitchen-ink text-white' : 'bg-white text-kitchen-muted'
                           }`}
                           onClick={() => updateIngredient(idx, { group: groupOpt.value })}
                         >
-                          <Text className="text-xs">{groupOpt.label}</Text>
+                          <Text className="text-xs font-medium">{groupOpt.label}</Text>
                         </View>
                       )
                     })}
                   </View>
                   {ingredients.length > 1 ? (
                     <Text
-                      className="px-2 text-xs text-rose-700"
+                      className="px-2 py-1 text-xs font-medium text-rose-700"
                       onClick={() => removeIngredientRow(idx)}
                     >
                       删除
                     </Text>
                   ) : null}
                 </View>
-                <View className="mt-2 flex gap-2">
+                <View className="mt-2.5 flex gap-2">
                   <Input
-                    className="min-h-[40px] flex-1 rounded-lg bg-white px-2.5 text-sm text-kitchen-ink"
+                    className="h-10 flex-1 rounded-xl bg-white px-3 text-sm text-kitchen-ink"
                     placeholder="食材名（如：五花肉）"
                     value={item.name}
                     onInput={(e) => updateIngredient(idx, { name: e.detail.value })}
                   />
                   <Input
-                    className="min-h-[40px] w-24 rounded-lg bg-white px-2.5 text-sm text-kitchen-ink"
+                    className="h-10 w-24 rounded-xl bg-white px-3 text-sm text-kitchen-ink"
                     placeholder="用量"
                     value={item.amount}
                     onInput={(e) => updateIngredient(idx, { amount: e.detail.value })}
@@ -392,29 +389,32 @@ export default function RecipeFormPage() {
         </View>
 
         {/* 步骤 */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-center justify-between">
-            <Text className="text-xs font-semibold text-kitchen-muted">做法步骤（可选）</Text>
+            <Text className="text-xs font-bold text-kitchen-muted">做法步骤（可选）</Text>
             <View
-              className="rounded-lg bg-kitchen-bg px-3 py-1.5 active:opacity-75"
+              className="flex h-8 items-center rounded-full bg-kitchen-accent-soft px-3 active:opacity-75"
               onClick={addStepRow}
             >
-              <Text className="text-xs font-medium text-kitchen-accent">+ 加一步</Text>
+              <Text className="text-xs font-semibold text-kitchen-accent">+ 加一步</Text>
             </View>
           </View>
           <View className="mt-3 flex flex-col gap-3">
             {steps.map((step, idx) => (
-              <View key={idx} className="rounded-xl bg-kitchen-bg p-3">
+              <View key={idx} className="rounded-2xl bg-kitchen-bg p-3.5">
                 <View className="flex items-center justify-between">
-                  <Text className="text-xs font-semibold text-kitchen-muted">第 {idx + 1} 步</Text>
+                  <Text className="text-xs font-bold text-kitchen-ink">第 {idx + 1} 步</Text>
                   {steps.length > 1 ? (
-                    <Text className="px-2 text-xs text-rose-700" onClick={() => removeStepRow(idx)}>
+                    <Text
+                      className="px-2 py-1 text-xs font-medium text-rose-700"
+                      onClick={() => removeStepRow(idx)}
+                    >
                       删除
                     </Text>
                   ) : null}
                 </View>
                 <Textarea
-                  className="mt-2 w-full rounded-lg bg-white p-2.5 text-sm text-kitchen-ink"
+                  className="mt-2 min-h-16 w-full rounded-xl bg-white p-3 text-sm leading-relaxed text-kitchen-ink"
                   autoHeight
                   placeholder="写下这一步的关键动作或火候..."
                   value={step.description}
@@ -426,10 +426,10 @@ export default function RecipeFormPage() {
         </View>
 
         {/* 自家备注 */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
-          <Text className="block text-xs font-semibold text-kitchen-muted">自家备注（可选）</Text>
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+          <Text className="block text-xs font-bold text-kitchen-muted">自家备注（可选）</Text>
           <Textarea
-            className="mt-2 w-full rounded-xl bg-kitchen-bg p-3 text-sm text-kitchen-ink"
+            className="mt-2.5 min-h-20 w-full rounded-2xl bg-kitchen-bg p-3.5 text-sm leading-relaxed text-kitchen-ink"
             autoHeight
             placeholder="记录家人口味调整，如：少糖、不放香菜、高压锅压 20 分钟"
             value={familyNote}
@@ -439,13 +439,13 @@ export default function RecipeFormPage() {
       </View>
 
       {/* 底部保存栏 */}
-      <View className="fixed right-0 bottom-0 left-0 border-t border-kitchen-border bg-kitchen-surface px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+      <View className="fixed right-0 bottom-0 left-0 border-t border-kitchen-border/80 bg-kitchen-surface/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
         <View
-          className="flex min-h-[48px] items-center justify-center rounded-xl bg-kitchen-accent active:opacity-80"
+          className="flex h-12 items-center justify-center rounded-2xl bg-kitchen-accent shadow-sm active:opacity-85"
           onClick={() => void handleSave()}
         >
           <Text className="text-base font-semibold text-white">
-            {saving ? '保存中...' : editingId ? '保存修改' : '保存到我家菜谱'}
+            {saving ? '保存中...' : editingId ? '保存修改' : '保存到菜谱库'}
           </Text>
         </View>
       </View>

@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react'
 import Taro, { useDidShow } from '@tarojs/taro'
-import { Image, Input, ScrollView, Text, View } from '@tarojs/components'
+import { Input, ScrollView, Text, View } from '@tarojs/components'
 import {
-  CATEGORY_LABELS,
   CATEGORY_OPTIONS,
   filterRecipes,
   RECIPE_STATUS_OPTIONS,
-  SOURCE_PLATFORM_LABELS,
   type Category,
   type Household,
   type Recipe,
   type RecipeStatus,
 } from '@/domain'
+import { PlatformPill } from '@/components/PlatformPill'
+import { RecipeCover } from '@/components/RecipeCover'
 import { StatusBadge } from '@/components/StatusBadge'
 import { isCloudModeEnabled } from '@/services/cloud'
 import { getCurrentHousehold } from '@/services/household-service'
@@ -54,6 +54,18 @@ export default function IndexPage() {
     void loadData()
   })
 
+  const statusCounts = useMemo(() => {
+    const counts: Record<RecipeStatus, number> = {
+      to_try: 0,
+      regular: 0,
+      signature: 0,
+    }
+    for (const item of recipes) {
+      counts[item.status] += 1
+    }
+    return counts
+  }, [recipes])
+
   const visibleRecipes = useMemo(
     () =>
       filterRecipes(recipes, {
@@ -90,133 +102,168 @@ export default function IndexPage() {
 
   return (
     <View className="flex min-h-screen flex-col bg-kitchen-bg text-kitchen-ink">
-      {/* 顶部家庭空间栏 */}
-      <View className="px-4 pt-3 pb-2">
+      {/* 顶部清爽标题栏 + 搜索 */}
+      <View className="bg-kitchen-bg px-4 pt-3 pb-2">
         <View className="flex items-center justify-between">
           <View className="flex flex-col">
-            <Text className="text-xl font-bold text-kitchen-ink">
-              {household ? household.name : '我家菜谱'}
-            </Text>
-            <Text className="mt-0.5 text-xs text-kitchen-muted">
+            <View className="flex items-center gap-2">
+              <Text className="text-2xl font-bold tracking-tight text-kitchen-ink">
+                {household ? household.name : '硫酸菜谱'}
+              </Text>
+              {!cloudMode ? (
+                <View className="rounded-full bg-stone-200/80 px-2 py-0.5">
+                  <Text className="text-xs text-kitchen-muted">本地体验</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text className="mt-1 text-xs text-kitchen-muted">
               {household
-                ? `${memberCount} 位家人共享 · 共 ${recipes.length} 道菜谱${cloudMode ? '' : '（本地体验模式）'}`
-                : '先创建或加入家庭，开始记录自家菜谱'}
+                ? `${memberCount} 位家人共享 · 已收录 ${recipes.length} 道家常菜`
+                : '创建或加入家庭空间，同步全家的菜谱手账'}
             </Text>
           </View>
+
           <View
-            className="flex min-h-[44px] items-center rounded-full border border-kitchen-border bg-kitchen-surface px-3.5 active:opacity-75"
+            className="flex h-9 items-center gap-1 rounded-full bg-kitchen-surface px-3.5 shadow-sm active:opacity-75"
             onClick={goToHousehold}
           >
+            <Text className="text-xs">🏠</Text>
             <Text className="text-xs font-medium text-kitchen-ink">
-              {household ? '家庭空间' : '去设置'}
+              {household ? '家庭' : '去设置'}
             </Text>
           </View>
         </View>
 
-        {/* 搜索框 */}
-        <View className="mt-3 flex min-h-[44px] items-center rounded-2xl border border-kitchen-border bg-kitchen-surface px-3.5">
+        {/* 胶囊搜索框（标准 44pt = h-11 高度） */}
+        <View className="mt-3.5 flex h-11 items-center rounded-full bg-kitchen-surface px-4 shadow-sm">
+          <Text className="mr-2 text-sm text-kitchen-muted">🔍</Text>
           <Input
             className="flex-1 text-sm text-kitchen-ink"
-            placeholder="搜菜名、食材（如：土豆 牛腩）或标签"
+            placeholder="搜菜名、冰箱食材（如：土豆 牛腩）或标签"
             placeholderClass="text-kitchen-muted"
             value={keyword}
             onInput={(e) => setKeyword(e.detail.value)}
           />
           {keyword ? (
-            <View className="ml-2 px-2 py-1 active:opacity-70" onClick={() => setKeyword('')}>
-              <Text className="text-xs text-kitchen-muted">清空</Text>
+            <View
+              className="ml-2 flex h-7 w-7 items-center justify-center rounded-full bg-stone-100 active:opacity-70"
+              onClick={() => setKeyword('')}
+            >
+              <Text className="text-xs text-kitchen-muted">✕</Text>
             </View>
           ) : null}
         </View>
 
-        {/* 状态筛选 */}
-        <View className="mt-3 flex flex-wrap gap-2">
-          <View
-            className={`flex min-h-[36px] items-center rounded-full px-3.5 active:opacity-80 ${
-              !selectedStatus
-                ? 'bg-kitchen-ink text-white'
-                : 'border border-kitchen-border bg-kitchen-surface text-kitchen-muted'
-            }`}
-            onClick={() => setSelectedStatus(undefined)}
-          >
-            <Text className="text-xs font-medium">全部状态</Text>
-          </View>
-          {RECIPE_STATUS_OPTIONS.map((item) => {
-            const active = selectedStatus === item.value
-            return (
-              <View
-                key={item.value}
-                className={`flex min-h-[36px] items-center rounded-full px-3.5 active:opacity-80 ${
-                  active
-                    ? 'bg-kitchen-accent text-white'
-                    : 'border border-kitchen-border bg-kitchen-surface text-kitchen-muted'
-                }`}
-                onClick={() => setSelectedStatus(active ? undefined : item.value)}
-              >
-                <Text className="text-xs font-medium">{item.label}</Text>
-              </View>
-            )
-          })}
-        </View>
-
-        {/* 分类横滑筛选 */}
-        <ScrollView scrollX className="mt-2.5 whitespace-nowrap">
-          <View className="inline-flex gap-2 pb-1">
+        {/* 分类横滑标签栏 */}
+        <ScrollView scrollX className="mt-3.5 whitespace-nowrap">
+          <View className="inline-flex items-center gap-4 pb-1">
             <View
-              className={`flex min-h-[34px] items-center rounded-xl px-3 active:opacity-80 ${
-                !selectedCategory
-                  ? 'bg-stone-200 text-kitchen-ink'
-                  : 'bg-transparent text-kitchen-muted'
-              }`}
+              className="flex flex-col items-center py-1 active:opacity-75"
               onClick={() => setSelectedCategory(undefined)}
             >
-              <Text className="text-xs font-medium">全部分类</Text>
+              <Text
+                className={`text-sm ${
+                  !selectedCategory
+                    ? 'font-bold text-kitchen-ink'
+                    : 'font-normal text-kitchen-muted'
+                }`}
+              >
+                全部
+              </Text>
+              <View
+                className={`mt-1 h-1 w-5 rounded-full ${
+                  !selectedCategory ? 'bg-kitchen-accent' : 'bg-transparent'
+                }`}
+              />
             </View>
             {CATEGORY_OPTIONS.map((item) => {
               const active = selectedCategory === item.value
               return (
                 <View
                   key={item.value}
-                  className={`flex min-h-[34px] items-center rounded-xl px-3 active:opacity-80 ${
-                    active ? 'bg-stone-200 text-kitchen-ink' : 'bg-transparent text-kitchen-muted'
-                  }`}
+                  className="flex flex-col items-center py-1 active:opacity-75"
                   onClick={() => setSelectedCategory(active ? undefined : item.value)}
                 >
-                  <Text className="text-xs font-medium">{item.label}</Text>
+                  <Text
+                    className={`text-sm ${
+                      active ? 'font-bold text-kitchen-ink' : 'font-normal text-kitchen-muted'
+                    }`}
+                  >
+                    {item.label}
+                  </Text>
+                  <View
+                    className={`mt-1 h-1 w-5 rounded-full ${
+                      active ? 'bg-kitchen-accent' : 'bg-transparent'
+                    }`}
+                  />
                 </View>
               )
             })}
           </View>
         </ScrollView>
+
+        {/* 紧凑状态分段胶囊 */}
+        <View className="mt-1.5 flex items-center gap-2">
+          <View
+            className={`flex h-8 items-center rounded-full px-3 active:opacity-80 ${
+              !selectedStatus
+                ? 'bg-kitchen-ink text-white'
+                : 'bg-kitchen-surface text-kitchen-muted shadow-xs'
+            }`}
+            onClick={() => setSelectedStatus(undefined)}
+          >
+            <Text className="text-xs font-medium">全部 {recipes.length}</Text>
+          </View>
+          {RECIPE_STATUS_OPTIONS.map((item) => {
+            const active = selectedStatus === item.value
+            return (
+              <View
+                key={item.value}
+                className={`flex h-8 items-center rounded-full px-3 active:opacity-80 ${
+                  active
+                    ? 'bg-kitchen-accent text-white'
+                    : 'bg-kitchen-surface text-kitchen-muted shadow-xs'
+                }`}
+                onClick={() => setSelectedStatus(active ? undefined : item.value)}
+              >
+                <Text className="text-xs font-medium">
+                  {item.label} {statusCounts[item.value]}
+                </Text>
+              </View>
+            )
+          })}
+        </View>
       </View>
 
-      {/* 菜谱列表区 */}
-      <View className="flex flex-1 flex-col gap-3 px-4 pt-1 pb-28">
+      {/* 菜谱视觉卡片流 */}
+      <View className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-28">
         {loading ? (
-          <View className="flex flex-col gap-3">
+          <View className="flex flex-col gap-4">
             {[1, 2, 3].map((item) => (
               <View
                 key={item}
-                className="h-28 rounded-2xl border border-kitchen-border bg-kitchen-surface p-4 opacity-60"
+                className="h-52 rounded-3xl bg-kitchen-surface opacity-60 shadow-sm"
               />
             ))}
           </View>
         ) : !household ? (
-          <View className="mt-10 flex flex-col items-center rounded-2xl border border-kitchen-border bg-kitchen-surface px-6 py-10 text-center">
-            <Text className="text-base font-semibold text-kitchen-ink">还没有加入家庭空间</Text>
-            <Text className="mt-2 text-sm text-kitchen-muted">
-              创建一个家庭，或输入家人的 6 位邀请码即可同步全部菜谱。
+          <View className="mt-8 flex flex-col items-center rounded-3xl bg-kitchen-surface px-6 py-12 text-center shadow-sm">
+            <Text className="text-4xl">🍲</Text>
+            <Text className="mt-3 text-lg font-bold text-kitchen-ink">开启你家的菜谱手账</Text>
+            <Text className="mt-2 text-sm leading-relaxed text-kitchen-muted">
+              创建一个家庭空间，或输入家人的 6 位邀请码，即可和家人一起收藏与查阅菜谱。
             </Text>
             <View
-              className="mt-6 flex min-h-[44px] items-center justify-center rounded-xl bg-kitchen-accent px-6 active:opacity-80"
+              className="mt-6 flex h-12 items-center justify-center rounded-full bg-kitchen-accent px-8 shadow-md active:opacity-85"
               onClick={goToHousehold}
             >
-              <Text className="text-sm font-medium text-white">创建或加入家庭</Text>
+              <Text className="text-sm font-semibold text-white">创建或加入家庭</Text>
             </View>
           </View>
         ) : visibleRecipes.length === 0 ? (
-          <View className="mt-10 flex flex-col items-center rounded-2xl border border-kitchen-border bg-kitchen-surface px-6 py-10 text-center">
-            <Text className="text-base font-semibold text-kitchen-ink">
+          <View className="mt-8 flex flex-col items-center rounded-3xl bg-kitchen-surface px-6 py-12 text-center shadow-sm">
+            <Text className="text-4xl">🔎</Text>
+            <Text className="mt-3 text-base font-bold text-kitchen-ink">
               {hasActiveFilter ? '没有找到符合条件的菜谱' : '家里还没有记下第一道菜'}
             </Text>
             <Text className="mt-2 text-sm text-kitchen-muted">
@@ -225,11 +272,11 @@ export default function IndexPage() {
                 : '刷到想做的菜谱视频，花 10 秒记个菜名和链接就能存进来。'}
             </Text>
             <View
-              className="mt-6 flex min-h-[44px] items-center justify-center rounded-xl bg-kitchen-accent px-6 active:opacity-80"
+              className="mt-6 flex h-11 items-center justify-center rounded-full bg-kitchen-accent px-7 shadow-sm active:opacity-85"
               onClick={hasActiveFilter ? resetFilters : goToCreate}
             >
-              <Text className="text-sm font-medium text-white">
-                {hasActiveFilter ? '清除筛选' : '记下第一道菜'}
+              <Text className="text-sm font-semibold text-white">
+                {hasActiveFilter ? '清除全部筛选' : '记下第一道菜'}
               </Text>
             </View>
           </View>
@@ -237,56 +284,59 @@ export default function IndexPage() {
           visibleRecipes.map((recipe) => (
             <View
               key={recipe.id}
-              className="overflow-hidden rounded-2xl border border-kitchen-border bg-kitchen-surface active:opacity-90"
+              className="overflow-hidden rounded-3xl bg-kitchen-surface shadow-sm active:opacity-92"
               onClick={() => goToDetail(recipe.id)}
             >
-              {recipe.coverFileId ? (
-                <Image
-                  src={recipe.coverFileId}
-                  mode="aspectFill"
-                  lazyLoad
-                  className="h-40 w-full"
-                />
-              ) : null}
-              <View className="p-4">
-                <View className="flex items-start justify-between gap-2">
-                  <Text className="flex-1 text-lg font-bold text-kitchen-ink">{recipe.title}</Text>
-                  <StatusBadge status={recipe.status} />
-                </View>
+              {/* 顶部视觉封面 */}
+              <RecipeCover
+                title={recipe.title}
+                coverFileId={recipe.coverFileId}
+                category={recipe.category}
+                size="card"
+              />
 
-                <View className="mt-2 flex flex-wrap items-center gap-2">
-                  {recipe.category ? (
-                    <Text className="text-xs text-kitchen-muted">
-                      {CATEGORY_LABELS[recipe.category]}
+              {/* 卡片信息区 */}
+              <View className="px-4 py-3.5">
+                {/* 若有真实照片，此处展示菜名；无照片时封面已展示菜名，避免重复 */}
+                {recipe.coverFileId ? (
+                  <View className="mb-2 flex items-start justify-between gap-2">
+                    <Text className="flex-1 text-lg font-bold text-kitchen-ink">
+                      {recipe.title}
                     </Text>
-                  ) : null}
-                  {recipe.source ? (
-                    <Text className="text-xs text-kitchen-muted">
-                      来源：{SOURCE_PLATFORM_LABELS[recipe.source.platform]}
-                    </Text>
-                  ) : null}
-                  {recipe.ingredients.length > 0 ? (
-                    <Text className="text-xs text-kitchen-muted">
-                      {recipe.ingredients.length} 项食材
-                    </Text>
-                  ) : null}
-                </View>
+                    <StatusBadge status={recipe.status} />
+                  </View>
+                ) : (
+                  <View className="mb-2.5 flex items-center justify-between gap-2">
+                    <StatusBadge status={recipe.status} />
+                    {recipe.source ? <PlatformPill platform={recipe.source.platform} /> : null}
+                  </View>
+                )}
+
+                {recipe.coverFileId && recipe.source ? (
+                  <View className="mb-2.5 flex items-center gap-2">
+                    <PlatformPill platform={recipe.source.platform} />
+                    {recipe.ingredients.length > 0 ? (
+                      <Text className="text-xs text-kitchen-muted">
+                        {recipe.ingredients.length} 项食材 · {recipe.steps.length} 步
+                      </Text>
+                    ) : null}
+                  </View>
+                ) : null}
 
                 {recipe.ingredients.length > 0 ? (
-                  <Text className="mt-2 block text-xs text-kitchen-muted">
-                    食材：
+                  <Text className="block text-sm text-kitchen-muted">
                     {recipe.ingredients
                       .slice(0, 5)
                       .map((item) => item.name)
-                      .join('、')}
+                      .join(' · ')}
                     {recipe.ingredients.length > 5 ? ' 等' : ''}
                   </Text>
                 ) : null}
 
                 {recipe.familyNote ? (
-                  <View className="mt-2.5 rounded-xl bg-kitchen-bg px-3 py-2">
-                    <Text className="text-xs text-kitchen-muted">
-                      自家备注：{recipe.familyNote}
+                  <View className="mt-3 rounded-2xl border-l-4 border-kitchen-accent bg-kitchen-bg px-3 py-2">
+                    <Text className="block text-xs leading-relaxed text-kitchen-ink">
+                      “{recipe.familyNote}”
                     </Text>
                   </View>
                 ) : null}
@@ -294,7 +344,7 @@ export default function IndexPage() {
                 {recipe.tags.length > 0 ? (
                   <View className="mt-3 flex flex-wrap gap-1.5">
                     {recipe.tags.map((tag) => (
-                      <View key={tag} className="rounded-lg bg-stone-100 px-2 py-0.5">
+                      <View key={tag} className="rounded-full bg-kitchen-bg px-2.5 py-1">
                         <Text className="text-xs text-kitchen-muted">#{tag}</Text>
                       </View>
                     ))}
@@ -306,14 +356,15 @@ export default function IndexPage() {
         )}
       </View>
 
-      {/* 底部安全区悬浮主按钮 */}
+      {/* 底部安全区悬浮主按钮（标准 48pt = h-12） */}
       {household ? (
-        <View className="fixed right-4 bottom-6 pb-[env(safe-area-inset-bottom)]">
+        <View className="fixed right-5 bottom-7 pb-[env(safe-area-inset-bottom)]">
           <View
-            className="flex min-h-[48px] items-center justify-center rounded-full bg-kitchen-accent px-6 shadow-md active:opacity-85"
+            className="flex h-12 items-center justify-center gap-1.5 rounded-full bg-kitchen-accent px-6 shadow-lg active:opacity-85"
             onClick={goToCreate}
           >
-            <Text className="text-sm font-semibold text-white">+ 记一道菜</Text>
+            <Text className="text-lg font-bold text-white">+</Text>
+            <Text className="text-sm font-semibold text-white">记一道菜</Text>
           </View>
         </View>
       ) : null}

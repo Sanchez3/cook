@@ -7,8 +7,8 @@ export default defineAppConfig({
   ],
   window: {
     backgroundTextStyle: 'dark',
-    navigationBarBackgroundColor: '#faf7f2',
-    navigationBarTitleText: '我家菜谱',
+    navigationBarBackgroundColor: '#f7f3ec',
+    navigationBarTitleText: '硫酸菜谱',
     navigationBarTextStyle: 'black',
   },
 })

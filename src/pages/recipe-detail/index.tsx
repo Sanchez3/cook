@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Taro, { useDidHide, useDidShow, useLoad, useUnload } from '@tarojs/taro'
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
 import {
   CATEGORY_LABELS,
   INGREDIENT_GROUP_LABELS,
@@ -8,6 +8,8 @@ import {
   SOURCE_PLATFORM_LABELS,
   type Recipe,
 } from '@/domain'
+import { PlatformPill } from '@/components/PlatformPill'
+import { RecipeCover } from '@/components/RecipeCover'
 import { StatusBadge } from '@/components/StatusBadge'
 import { getRecipeById, removeRecipe } from '@/services/recipe-service'
 
@@ -101,7 +103,7 @@ export default function RecipeDetailPage() {
     const modal = await Taro.showModal({
       title: '删除菜谱',
       content: `确定从家里菜谱库删除《${recipe.title}》吗？`,
-      confirmColor: '#c85a2b',
+      confirmColor: '#d3542a',
     })
     if (!modal.confirm) {
       return
@@ -121,8 +123,8 @@ export default function RecipeDetailPage() {
   if (loading) {
     return (
       <View className="min-h-screen bg-kitchen-bg p-4">
-        <View className="h-44 rounded-2xl bg-kitchen-surface opacity-60" />
-        <View className="mt-4 h-36 rounded-2xl bg-kitchen-surface opacity-60" />
+        <View className="h-56 rounded-3xl bg-kitchen-surface opacity-60" />
+        <View className="mt-4 h-40 rounded-3xl bg-kitchen-surface opacity-60" />
       </View>
     )
   }
@@ -130,84 +132,105 @@ export default function RecipeDetailPage() {
   if (!recipe) {
     return (
       <View className="flex min-h-screen flex-col items-center justify-center bg-kitchen-bg px-6">
-        <Text className="text-base font-medium text-kitchen-ink">未找到这道菜谱</Text>
+        <Text className="text-4xl">🍽️</Text>
+        <Text className="mt-3 text-base font-semibold text-kitchen-ink">未找到这道菜谱</Text>
         <View
-          className="mt-4 flex min-h-[44px] items-center rounded-xl bg-kitchen-accent px-5 active:opacity-80"
+          className="mt-5 flex h-11 items-center rounded-full bg-kitchen-accent px-6 active:opacity-80"
           onClick={() => void Taro.navigateBack()}
         >
-          <Text className="text-sm text-white">返回菜谱库</Text>
+          <Text className="text-sm font-medium text-white">返回菜谱库</Text>
         </View>
       </View>
     )
   }
 
+  const checkedCount = Object.values(checkedIngredients).filter(Boolean).length
+
   return (
     <View className="min-h-screen bg-kitchen-bg pb-28 text-kitchen-ink">
-      {recipe.coverFileId ? (
-        <Image src={recipe.coverFileId} mode="aspectFill" lazyLoad className="h-56 w-full" />
-      ) : null}
+      {/* 顶部沉浸式封面 */}
+      <RecipeCover
+        title={recipe.title}
+        coverFileId={recipe.coverFileId}
+        category={recipe.category}
+        size="hero"
+      />
 
-      <View className="flex flex-col gap-4 p-4">
-        {/* 标题与厨房常亮开关 */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
+      {/* 圆角浮层主体 */}
+      <View className="relative -mt-5 flex flex-col gap-4 rounded-t-3xl bg-kitchen-bg px-4 pt-5">
+        {/* 标题与快捷厨房工具条 */}
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-start justify-between gap-2">
-            <Text className="flex-1 text-2xl font-bold text-kitchen-ink">{recipe.title}</Text>
+            <Text className="flex-1 text-2xl font-bold tracking-tight text-kitchen-ink">
+              {recipe.title}
+            </Text>
             <StatusBadge status={recipe.status} />
           </View>
 
-          <View className="mt-2 flex flex-wrap items-center gap-2">
+          <View className="mt-2.5 flex flex-wrap items-center gap-2">
             {recipe.category ? (
-              <Text className="text-xs text-kitchen-muted">{CATEGORY_LABELS[recipe.category]}</Text>
+              <View className="rounded-full bg-kitchen-bg px-2.5 py-1">
+                <Text className="text-xs text-kitchen-muted">
+                  {CATEGORY_LABELS[recipe.category]}
+                </Text>
+              </View>
             ) : null}
+            {recipe.source ? <PlatformPill platform={recipe.source.platform} /> : null}
             {recipe.tags.map((tag) => (
-              <View key={tag} className="rounded-lg bg-stone-100 px-2 py-0.5">
+              <View key={tag} className="rounded-full bg-kitchen-bg px-2.5 py-1">
                 <Text className="text-xs text-kitchen-muted">#{tag}</Text>
               </View>
             ))}
           </View>
 
-          <View className="mt-4 flex flex-wrap gap-2">
+          <View className="mt-4 flex gap-3">
             <View
-              className={`flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-4 active:opacity-80 ${
+              className={`flex h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl px-4 active:opacity-80 ${
                 keepScreenOn
-                  ? 'bg-kitchen-accent text-white'
-                  : 'border border-kitchen-border bg-kitchen-bg text-kitchen-ink'
+                  ? 'bg-kitchen-accent text-white shadow-sm'
+                  : 'bg-kitchen-bg text-kitchen-ink'
               }`}
               onClick={() => void toggleKeepScreenOn()}
             >
-              <Text className="text-sm font-medium">
-                {keepScreenOn ? '厨房常亮已开启' : '开启厨房常亮'}
+              <Text className="text-sm">{keepScreenOn ? '☀️' : '💡'}</Text>
+              <Text className="text-sm font-semibold">
+                {keepScreenOn ? '常亮已开启' : '厨房常亮'}
               </Text>
             </View>
 
             {recipe.source ? (
               <View
-                className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-kitchen-border bg-kitchen-bg px-4 active:opacity-80"
+                className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-kitchen-bg px-4 active:opacity-80"
                 onClick={() => void copySource()}
               >
-                <Text className="text-sm font-medium text-kitchen-ink">
-                  复制{SOURCE_PLATFORM_LABELS[recipe.source.platform]}链接
+                <Text className="text-sm">🔗</Text>
+                <Text className="text-sm font-semibold text-kitchen-ink">
+                  复制{SOURCE_PLATFORM_LABELS[recipe.source.platform]}
                 </Text>
               </View>
             ) : null}
           </View>
         </View>
 
-        {/* 自家备注 */}
+        {/* 自家备注（暖色手账便签风格） */}
         {recipe.familyNote ? (
-          <View className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-            <Text className="block text-xs font-semibold text-amber-900">自家备注</Text>
+          <View className="rounded-3xl border-l-4 border-kitchen-accent bg-kitchen-accent-soft p-4 shadow-xs">
+            <Text className="block text-xs font-bold text-kitchen-accent">自家口味备注</Text>
             <Text className="mt-1.5 block text-base leading-relaxed text-kitchen-ink">
               {recipe.familyNote}
             </Text>
           </View>
         ) : null}
 
-        {/* 食材备料清单（本地勾选） */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
+        {/* 食材备料清单 */}
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-center justify-between">
             <Text className="text-lg font-bold text-kitchen-ink">食材清单</Text>
-            <Text className="text-xs text-kitchen-muted">点击可勾选备料</Text>
+            {recipe.ingredients.length > 0 ? (
+              <Text className="text-xs font-medium text-kitchen-accent">
+                已备 {checkedCount} / {recipe.ingredients.length}
+              </Text>
+            ) : null}
           </View>
 
           {recipe.ingredients.length === 0 ? (
@@ -222,22 +245,26 @@ export default function RecipeDetailPage() {
                   return null
                 }
                 return (
-                  <View key={groupOpt.value} className="flex flex-col gap-1">
-                    <Text className="text-xs font-semibold text-kitchen-muted">
-                      {INGREDIENT_GROUP_LABELS[groupOpt.value]}
-                    </Text>
+                  <View key={groupOpt.value} className="flex flex-col">
+                    <View className="mb-1 inline-flex">
+                      <View className="rounded-lg bg-kitchen-bg px-2.5 py-0.5">
+                        <Text className="text-xs font-semibold text-kitchen-muted">
+                          {INGREDIENT_GROUP_LABELS[groupOpt.value]}
+                        </Text>
+                      </View>
+                    </View>
                     {items.map((item, idx) => {
                       const key = `${groupOpt.value}-${idx}-${item.name}`
                       const checked = Boolean(checkedIngredients[key])
                       return (
                         <View
                           key={key}
-                          className="flex min-h-[44px] items-center justify-between border-b border-kitchen-border py-2 active:opacity-75"
+                          className="flex min-h-11 items-center justify-between border-b border-kitchen-border/70 py-2.5 active:opacity-70"
                           onClick={() => toggleIngredient(key)}
                         >
-                          <View className="flex items-center gap-2.5">
+                          <View className="flex items-center gap-3">
                             <View
-                              className={`flex h-5 w-5 items-center justify-center rounded-md border ${
+                              className={`flex h-5 w-5 items-center justify-center rounded-full border ${
                                 checked
                                   ? 'border-kitchen-accent bg-kitchen-accent'
                                   : 'border-stone-300 bg-white'
@@ -247,7 +274,9 @@ export default function RecipeDetailPage() {
                             </View>
                             <Text
                               className={`text-base ${
-                                checked ? 'text-kitchen-muted line-through' : 'text-kitchen-ink'
+                                checked
+                                  ? 'text-kitchen-muted line-through'
+                                  : 'font-medium text-kitchen-ink'
                               }`}
                             >
                               {item.name}
@@ -270,11 +299,15 @@ export default function RecipeDetailPage() {
           )}
         </View>
 
-        {/* 做法步骤（大字号一臂可读 + 点击高亮当前步） */}
-        <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
+        {/* 做法步骤（大字号一臂可读） */}
+        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-center justify-between">
             <Text className="text-lg font-bold text-kitchen-ink">做法步骤</Text>
-            <Text className="text-xs text-kitchen-muted">点击高亮当前步</Text>
+            <Text className="text-xs text-kitchen-muted">
+              {activeStepOrder
+                ? `当前第 ${activeStepOrder} / ${recipe.steps.length} 步`
+                : '点击某一步高亮专注'}
+            </Text>
           </View>
 
           {recipe.steps.length === 0 ? (
@@ -282,16 +315,16 @@ export default function RecipeDetailPage() {
               暂未填写文字步骤，可先复制原视频链接查看。
             </Text>
           ) : (
-            <View className="mt-3 flex flex-col gap-3">
+            <View className="mt-3.5 flex flex-col gap-3">
               {recipe.steps.map((step) => {
                 const isActive = activeStepOrder === step.order
                 return (
                   <View
                     key={step.order}
-                    className={`rounded-xl border p-3.5 active:opacity-85 ${
+                    className={`rounded-2xl p-4 active:opacity-85 ${
                       isActive
-                        ? 'border-kitchen-accent bg-orange-50'
-                        : 'border-kitchen-border bg-kitchen-bg'
+                        ? 'border-2 border-kitchen-accent bg-kitchen-accent-soft'
+                        : 'bg-kitchen-bg'
                     }`}
                     onClick={() => setActiveStepOrder(isActive ? null : step.order)}
                   >
@@ -300,7 +333,7 @@ export default function RecipeDetailPage() {
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
                           isActive
                             ? 'bg-kitchen-accent text-white'
-                            : 'bg-stone-200 text-kitchen-ink'
+                            : 'bg-kitchen-surface text-kitchen-ink shadow-xs'
                         }`}
                       >
                         <Text className="text-sm font-bold">{step.order}</Text>
@@ -316,33 +349,37 @@ export default function RecipeDetailPage() {
           )}
         </View>
 
-        {/* 原视频口令详情 */}
+        {/* 原视频口令溯源 */}
         {recipe.source ? (
-          <View className="rounded-2xl border border-kitchen-border bg-kitchen-surface p-4">
-            <Text className="block text-xs font-semibold text-kitchen-muted">
-              原视频来源 · {SOURCE_PLATFORM_LABELS[recipe.source.platform]}
-            </Text>
-            <Text userSelect className="mt-1.5 block break-all text-sm text-kitchen-muted">
+          <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+            <View className="flex items-center justify-between">
+              <Text className="text-xs font-bold text-kitchen-muted">原视频溯源</Text>
+              <PlatformPill platform={recipe.source.platform} />
+            </View>
+            <Text
+              userSelect
+              className="mt-2.5 block break-all text-sm leading-relaxed text-kitchen-muted"
+            >
               {recipe.source.rawText}
             </Text>
           </View>
         ) : null}
       </View>
 
-      {/* 底部操作栏 */}
-      <View className="fixed right-0 bottom-0 left-0 border-t border-kitchen-border bg-kitchen-surface px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+      {/* 底部操作栏（标准 48pt = h-12） */}
+      <View className="fixed right-0 bottom-0 left-0 border-t border-kitchen-border/80 bg-kitchen-surface/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
         <View className="flex gap-3">
           <View
-            className="flex min-h-[44px] items-center justify-center rounded-xl border border-kitchen-border px-5 active:opacity-75"
+            className="flex h-12 items-center justify-center rounded-2xl bg-kitchen-bg px-5 active:opacity-75"
             onClick={() => void handleDelete()}
           >
             <Text className="text-sm font-medium text-rose-700">删除</Text>
           </View>
           <View
-            className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-kitchen-accent px-5 active:opacity-80"
+            className="flex h-12 flex-1 items-center justify-center rounded-2xl bg-kitchen-accent px-5 shadow-sm active:opacity-85"
             onClick={handleEdit}
           >
-            <Text className="text-sm font-semibold text-white">编辑菜谱</Text>
+            <Text className="text-base font-semibold text-white">编辑菜谱</Text>
           </View>
         </View>
       </View>
