@@ -31,3 +31,4 @@ description: Taro 4 + React 18 WeChat Mini Program conventions and constraints. 
 ## 分层边界
 
 - 页面与组件只负责渲染与交互状态；校验、搜索过滤、原视频分享口令解析等纯逻辑必须放进 `src/domain/`，禁止在 `src/domain/` 中导入任何 `@tarojs/*` 模块。
+- **环境变量注入**：微信小程序运行时不存在全局 `process` 对象。所有在源码中读取的 `process.env.TARO_APP_*` 变量必须在 `config/index.ts` 的 `defineConstants` 中提供静态默认值（如 `JSON.stringify(process.env.TARO_APP_CLOUD_ENV ?? '')`），防止未配置 `.env` 时触发 `ReferenceError: process is not defined`。

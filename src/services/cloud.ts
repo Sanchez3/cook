@@ -2,8 +2,12 @@ import Taro from '@tarojs/taro'
 
 let initialized = false
 
+function getCloudEnv(): string {
+  return process.env.TARO_APP_CLOUD_ENV ?? ''
+}
+
 export function isCloudModeEnabled(): boolean {
-  return Boolean(process.env.TARO_APP_CLOUD_ENV) && typeof Taro.cloud !== 'undefined'
+  return Boolean(getCloudEnv()) && typeof Taro.cloud !== 'undefined'
 }
 
 export function initCloudBase(): void {
@@ -12,7 +16,7 @@ export function initCloudBase(): void {
   }
 
   Taro.cloud.init({
-    env: process.env.TARO_APP_CLOUD_ENV,
+    env: getCloudEnv(),
     traceUser: true,
   })
   initialized = true
