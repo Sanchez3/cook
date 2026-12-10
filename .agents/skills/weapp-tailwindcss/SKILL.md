@@ -27,6 +27,7 @@ const STATUS_CLASS: Record<RecipeStatus, string> = {
 ## 布局、滚动与安全区
 
 - **禁止用任意像素值写触控高度**：由于 `config/index.ts` 开启了 `px2rpx: true`，`min-h-[44px]` 会被 1:1 转为 `44rpx`（实际仅 22pt，严重偏矮）。统一使用 Tailwind 原生间距刻度（`h-11` = `88rpx` ≈ `44pt`、`h-12` = `96rpx` ≈ `48pt`），或显式写 `rpx`（如 `min-h-[88rpx]`）。
+- **`<Input>` 与 `<Textarea>` 禁止直接写 `w-full` + `p-*`/`px-*`**：微信小程序原生输入框默认 `box-sizing: content-box` 且在部分机型对 `width: 100% + padding` 计算有溢出。除在 `src/app.css` 全局声明 `input, textarea, button { box-sizing: border-box; }` 外，**所有带底色和内边距的输入框统一由外层 `<View>` 承载圆角、背景与 `px-*`/`py-*`，内层 `<Input>` / `<Textarea>` 只保留 `w-full` 且零水平 padding**。
 - `<ScrollView scrollY>` 必须拥有明确约束高度（如外层 `h-screen flex flex-col`，滚动区 `flex-1 min-h-0`），否则无法触发内部滚动。
 - 底部固定操作栏、悬浮新建按钮（FAB）与弹窗底部必须适配 iPhone 底部安全区（如 `pb-[env(safe-area-inset-bottom)]` 或独立 safe-area 占位块）。
 - 顶部若使用自定义导航栏，需结合 `Taro.getWindowInfo().statusBarHeight` 与胶囊按钮位置留出顶部安全距。

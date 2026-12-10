@@ -15,3 +15,9 @@ page {
   background-color: #f7f3ec;
   color: #1e1916;
 }
+
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}

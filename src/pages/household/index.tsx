@@ -203,21 +203,25 @@ export default function HouseholdPage() {
             <View className="mt-5 flex flex-col gap-4">
               <View>
                 <Text className="block text-xs font-bold text-kitchen-muted">家庭名称</Text>
-                <Input
-                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
-                  placeholder="例如：硫酸菜谱"
-                  value={householdName}
-                  onInput={(e) => setHouseholdName(e.detail.value)}
-                />
+                <View className="mt-2 flex h-11 items-center rounded-2xl bg-kitchen-bg px-3.5">
+                  <Input
+                    className="w-full text-sm text-kitchen-ink"
+                    placeholder="例如：硫酸菜谱"
+                    value={householdName}
+                    onInput={(e) => setHouseholdName(e.detail.value)}
+                  />
+                </View>
               </View>
               <View>
                 <Text className="block text-xs font-bold text-kitchen-muted">你在家里的称呼</Text>
-                <Input
-                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
-                  placeholder="例如：爸爸、妈妈、主厨"
-                  value={nickname}
-                  onInput={(e) => setNickname(e.detail.value)}
-                />
+                <View className="mt-2 flex h-11 items-center rounded-2xl bg-kitchen-bg px-3.5">
+                  <Input
+                    className="w-full text-sm text-kitchen-ink"
+                    placeholder="例如：爸爸、妈妈、主厨"
+                    value={nickname}
+                    onInput={(e) => setNickname(e.detail.value)}
+                  />
+                </View>
               </View>
               <View
                 className="mt-2 flex h-12 items-center justify-center rounded-2xl bg-kitchen-accent shadow-sm active:opacity-85"
@@ -232,22 +236,26 @@ export default function HouseholdPage() {
             <View className="mt-5 flex flex-col gap-4">
               <View>
                 <Text className="block text-xs font-bold text-kitchen-muted">6 位家庭邀请码</Text>
-                <Input
-                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-base font-bold tracking-widest text-kitchen-ink"
-                  placeholder="例如：HOME88"
-                  maxlength={8}
-                  value={inviteCode}
-                  onInput={(e) => setInviteCode(e.detail.value)}
-                />
+                <View className="mt-2 flex h-11 items-center rounded-2xl bg-kitchen-bg px-3.5">
+                  <Input
+                    className="w-full text-base font-bold tracking-widest text-kitchen-ink"
+                    placeholder="例如：HOME88"
+                    maxlength={8}
+                    value={inviteCode}
+                    onInput={(e) => setInviteCode(e.detail.value)}
+                  />
+                </View>
               </View>
               <View>
                 <Text className="block text-xs font-bold text-kitchen-muted">你在家里的称呼</Text>
-                <Input
-                  className="mt-2 h-11 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
-                  placeholder="例如：家人、帮厨"
-                  value={nickname}
-                  onInput={(e) => setNickname(e.detail.value)}
-                />
+                <View className="mt-2 flex h-11 items-center rounded-2xl bg-kitchen-bg px-3.5">
+                  <Input
+                    className="w-full text-sm text-kitchen-ink"
+                    placeholder="例如：家人、帮厨"
+                    value={nickname}
+                    onInput={(e) => setNickname(e.detail.value)}
+                  />
+                </View>
               </View>
               <View
                 className="mt-2 flex h-12 items-center justify-center rounded-2xl bg-kitchen-accent shadow-sm active:opacity-85"

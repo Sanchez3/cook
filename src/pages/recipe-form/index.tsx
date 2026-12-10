@@ -212,13 +212,15 @@ export default function RecipeFormPage() {
               <Text className="text-xs font-semibold text-kitchen-accent">一键粘贴剪贴板</Text>
             </View>
           </View>
-          <Textarea
-            className="mt-3 min-h-20 w-full rounded-2xl bg-kitchen-bg p-3.5 text-sm leading-relaxed text-kitchen-ink"
-            autoHeight
-            placeholder="直接粘贴抖音、B站、小红书或下厨房分享口令，自动识别平台"
-            value={sourceRawText}
-            onInput={(e) => setSourceRawText(e.detail.value)}
-          />
+          <View className="mt-3 rounded-2xl bg-kitchen-bg px-3.5 py-3">
+            <Textarea
+              className="min-h-16 w-full text-sm leading-relaxed text-kitchen-ink"
+              autoHeight
+              placeholder="直接粘贴抖音、B站、小红书或下厨房分享口令，自动识别平台"
+              value={sourceRawText}
+              onInput={(e) => setSourceRawText(e.detail.value)}
+            />
+          </View>
           {parsedSource ? (
             <Text className="mt-2 block text-xs font-medium text-emerald-700">
               ✓ 已识别平台：{SOURCE_PLATFORM_LABELS[parsedSource.platform]}
@@ -298,16 +300,18 @@ export default function RecipeFormPage() {
           </View>
 
           <Text className="mt-5 block text-xs font-bold text-kitchen-muted">标签（可选）</Text>
-          <View className="mt-2.5 flex gap-2">
-            <Input
-              className="h-11 flex-1 rounded-2xl bg-kitchen-bg px-3.5 text-sm text-kitchen-ink"
-              placeholder="输入标签如：下饭、15分钟"
-              value={tagInput}
-              onInput={(e) => setTagInput(e.detail.value)}
-              onConfirm={addTag}
-            />
+          <View className="mt-2.5 flex items-center gap-2">
+            <View className="flex h-11 flex-1 items-center rounded-2xl bg-kitchen-bg px-3.5">
+              <Input
+                className="w-full text-sm text-kitchen-ink"
+                placeholder="输入标签如：下饭、15分钟"
+                value={tagInput}
+                onInput={(e) => setTagInput(e.detail.value)}
+                onConfirm={addTag}
+              />
+            </View>
             <View
-              className="flex h-11 items-center justify-center rounded-2xl bg-kitchen-ink px-5 active:opacity-80"
+              className="flex h-11 shrink-0 items-center justify-center rounded-2xl bg-kitchen-ink px-5 active:opacity-80"
               onClick={addTag}
             >
               <Text className="text-xs font-semibold text-white">添加</Text>
@@ -369,19 +373,23 @@ export default function RecipeFormPage() {
                     </Text>
                   ) : null}
                 </View>
-                <View className="mt-2.5 flex gap-2">
-                  <Input
-                    className="h-10 flex-1 rounded-xl bg-white px-3 text-sm text-kitchen-ink"
-                    placeholder="食材名（如：五花肉）"
-                    value={item.name}
-                    onInput={(e) => updateIngredient(idx, { name: e.detail.value })}
-                  />
-                  <Input
-                    className="h-10 w-24 rounded-xl bg-white px-3 text-sm text-kitchen-ink"
-                    placeholder="用量"
-                    value={item.amount}
-                    onInput={(e) => updateIngredient(idx, { amount: e.detail.value })}
-                  />
+                <View className="mt-2.5 flex items-center gap-2">
+                  <View className="flex h-10 flex-1 items-center rounded-xl bg-white px-3">
+                    <Input
+                      className="w-full text-sm text-kitchen-ink"
+                      placeholder="食材名（如：五花肉）"
+                      value={item.name}
+                      onInput={(e) => updateIngredient(idx, { name: e.detail.value })}
+                    />
+                  </View>
+                  <View className="flex h-10 w-24 shrink-0 items-center rounded-xl bg-white px-3">
+                    <Input
+                      className="w-full text-sm text-kitchen-ink"
+                      placeholder="用量"
+                      value={item.amount}
+                      onInput={(e) => updateIngredient(idx, { amount: e.detail.value })}
+                    />
+                  </View>
                 </View>
               </View>
             ))}
@@ -413,13 +421,15 @@ export default function RecipeFormPage() {
                     </Text>
                   ) : null}
                 </View>
-                <Textarea
-                  className="mt-2 min-h-16 w-full rounded-xl bg-white p-3 text-sm leading-relaxed text-kitchen-ink"
-                  autoHeight
-                  placeholder="写下这一步的关键动作或火候..."
-                  value={step.description}
-                  onInput={(e) => updateStep(idx, e.detail.value)}
-                />
+                <View className="mt-2 rounded-xl bg-white px-3 py-2.5">
+                  <Textarea
+                    className="min-h-14 w-full text-sm leading-relaxed text-kitchen-ink"
+                    autoHeight
+                    placeholder="写下这一步的关键动作或火候..."
+                    value={step.description}
+                    onInput={(e) => updateStep(idx, e.detail.value)}
+                  />
+                </View>
               </View>
             ))}
           </View>
@@ -428,13 +438,15 @@ export default function RecipeFormPage() {
         {/* 自家备注 */}
         <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <Text className="block text-xs font-bold text-kitchen-muted">自家备注（可选）</Text>
-          <Textarea
-            className="mt-2.5 min-h-20 w-full rounded-2xl bg-kitchen-bg p-3.5 text-sm leading-relaxed text-kitchen-ink"
-            autoHeight
-            placeholder="记录家人口味调整，如：少糖、不放香菜、高压锅压 20 分钟"
-            value={familyNote}
-            onInput={(e) => setFamilyNote(e.detail.value)}
-          />
+          <View className="mt-2.5 rounded-2xl bg-kitchen-bg px-3.5 py-3">
+            <Textarea
+              className="min-h-16 w-full text-sm leading-relaxed text-kitchen-ink"
+              autoHeight
+              placeholder="记录家人口味调整，如：少糖、不放香菜、高压锅压 20 分钟"
+              value={familyNote}
+              onInput={(e) => setFamilyNote(e.detail.value)}
+            />
+          </View>
         </View>
       </View>
 
