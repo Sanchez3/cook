@@ -1,6 +1,6 @@
 {
   "id": "beginner-naked-cake",
-  "title": "新手0失败可可裸蛋糕",
+  "title": "海盐奥利奥可可裸蛋糕",
   "category": "baking_roast",
   "appliance": "oven",
   "cookingParams": {
@@ -9,18 +9,18 @@
     "rackOrMode": "中下层 · 6寸戚风模",
     "preheat": true
   },
-  "tags": ["裸蛋糕", "可可戚风", "烘焙", "30元平价", "新手友好"],
-  "status": "to_try",
+  "tags": ["裸蛋糕", "海盐奥利奥", "可可戚风", "烘焙", "30元平价"],
+  "status": "regular",
   "ingredients": [
     { "name": "鸡蛋", "amount": "3个", "group": "main" },
     { "name": "低筋面粉", "amount": "38g", "group": "main" },
     { "name": "可可粉", "amount": "10g", "group": "main" },
+    { "name": "淡奶油（夹心抹面）", "amount": "360g", "group": "main" },
     { "name": "玉米油", "amount": "30g", "group": "side" },
     { "name": "热牛奶", "amount": "35g", "group": "side" },
+    { "name": "奥利奥碎", "amount": "40g", "group": "side" },
     { "name": "细砂糖（打发蛋白）", "amount": "40g", "group": "seasoning" },
-    { "name": "淡奶油（夹心抹面用）", "amount": "200g", "group": "side" },
-    { "name": "细砂糖（打发奶油用）", "amount": "15g", "group": "seasoning" },
-    { "name": "时令水果（装饰用）", "amount": "适量", "group": "side" }
+    { "name": "盐（打发海盐奶油）", "amount": "2g", "group": "seasoning" }
   ],
   "steps": [
     {
@@ -49,9 +49,9 @@
     },
     {
       "order": 7,
-      "description": "出炉立刻高处震一下热气，倒扣在晾网上彻底晾凉后脱模；横切 2~3 片，淡奶油加糖打发至 9 分发，逐层抹奶油放水果组装成裸蛋糕即可。"
+      "description": "出炉立刻高处震一下热气，倒扣晾网彻底晾凉后脱模横切 2~3 片；360g 淡奶油加 2g 盐打发得偏硬一点（9~10 分发不易塌），搭配 40g 奥利奥碎逐层夹心抹面并点缀顶部即可。"
     }
   ],
   "sourceRawText": "新手0失败裸蛋糕 只需要花费30元左右就可以完成一个奥... https://xhslink.com/o/ANyVynmnfpg 复制后前往【小红书】，好内容不容错过！",
-  "familyNote": "约 30 元成本平价可可裸蛋糕。可可粉容易消泡，翻拌蛋白霜时动作要轻快；需要按鸡蛋个数缩放分量时，点食材里「鸡蛋 3个」直接改个数即可自动换算全部克重。"
+  "familyNote": "实战记录：原配方 360g 淡奶油做下来偏多，下次可以试试 250g 一小盒的量（还没实测过）；奶油一定要打硬一点才好定型不塌；可可面糊容易消泡，翻拌动作要轻快。"
 }
