@@ -82,7 +82,26 @@ export function readMockState(): MockState {
       Array.isArray(raw.recipes) &&
       Array.isArray(raw.captures)
     ) {
-      return raw
+      const householdId = raw.household?.id ?? 'mock-household-1'
+      const createdBy = raw.member?.openId ?? 'mock-open-1'
+      const latestSeeds = buildSeedRecipes(householdId, createdBy, Date.now())
+      const seedMap = new Map(latestSeeds.map((item) => [item.id, item]))
+      const mergedRecipes: Recipe[] = []
+      const seenIds = new Set<string>()
+
+      for (const seed of latestSeeds) {
+        mergedRecipes.push(seed)
+        seenIds.add(seed.id)
+      }
+      for (const existing of raw.recipes) {
+        if (!seenIds.has(existing.id) && !seedMap.has(existing.id)) {
+          mergedRecipes.push(existing)
+        }
+      }
+
+      const syncedState: MockState = { ...raw, recipes: mergedRecipes }
+      memoryFallback = syncedState
+      return syncedState
     }
   } catch {
     // Fall back to in-memory store when storage is unavailable
