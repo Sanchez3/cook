@@ -1,4 +1,5 @@
 import type { RecipeDraftInput } from '@/domain'
+import beginnerNakedCakeCover from '@/assets/recipes/beginner-naked-cake.jpg'
 import wanggangBraisedPork from './wanggang-braised-pork.json'
 import ovenHoneyChickenWings from './oven-honey-chicken-wings.json'
 import tomatoPotatoBeefStew from './tomato-potato-beef-stew.json'
@@ -11,7 +12,10 @@ export interface RecipeSeedFile extends RecipeDraftInput {
 }
 
 export const REPOSITORY_RECIPES: ReadonlyArray<RecipeSeedFile> = [
-  beginnerNakedCake as RecipeSeedFile,
+  {
+    ...(beginnerNakedCake as RecipeSeedFile),
+    coverFileId: beginnerNakedCakeCover,
+  },
   ovenHoneyChickenWings as RecipeSeedFile,
   wanggangBraisedPork as RecipeSeedFile,
   tomatoPotatoBeefStew as RecipeSeedFile,
