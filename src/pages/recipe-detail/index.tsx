@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Taro, { useDidHide, useDidShow, useLoad, useUnload } from '@tarojs/taro'
 import { Text, View } from '@tarojs/components'
 import {
+  APPLIANCE_LABELS,
   CATEGORY_LABELS,
   INGREDIENT_GROUP_LABELS,
   INGREDIENT_GROUP_OPTIONS,
@@ -211,6 +212,50 @@ export default function RecipeDetailPage() {
             ) : null}
           </View>
         </View>
+
+        {/* 烤箱 / 厨具核心参数卡（一臂距离一眼看清温度与时间） */}
+        {recipe.appliance || recipe.cookingParams ? (
+          <View className="rounded-3xl bg-kitchen-ink p-5 text-white shadow-sm">
+            <View className="flex items-center justify-between">
+              <Text className="text-xs font-semibold text-orange-300">
+                🔥{' '}
+                {recipe.appliance
+                  ? `${APPLIANCE_LABELS[recipe.appliance]}核心参数`
+                  : '火候与设备参数'}
+              </Text>
+              {recipe.cookingParams?.preheat !== undefined ? (
+                <View className="rounded-full bg-white/15 px-2.5 py-0.5">
+                  <Text className="text-xs font-medium text-white">
+                    {recipe.cookingParams.preheat ? '需提前预热' : '无需预热'}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+            <View className="mt-3 flex flex-wrap gap-4">
+              {recipe.cookingParams?.temperature ? (
+                <View>
+                  <Text className="block text-xs text-stone-300">温度</Text>
+                  <Text className="mt-0.5 block text-xl font-bold text-white">
+                    {recipe.cookingParams.temperature}
+                  </Text>
+                </View>
+              ) : null}
+              {recipe.cookingParams?.duration ? (
+                <View>
+                  <Text className="block text-xs text-stone-300">时长</Text>
+                  <Text className="mt-0.5 block text-xl font-bold text-white">
+                    {recipe.cookingParams.duration}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+            {recipe.cookingParams?.rackOrMode ? (
+              <Text className="mt-2.5 block text-sm text-stone-200">
+                层位 / 模式：{recipe.cookingParams.rackOrMode}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
 
         {/* 自家备注（暖色手账便签风格） */}
         {recipe.familyNote ? (

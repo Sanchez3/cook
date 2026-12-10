@@ -16,6 +16,7 @@
 - **需求对齐与领域建模**：
   - 需求未明或方案权衡时 → `.agents/skills/grilling/SKILL.md`
   - 新增/变更领域术语或 ADR 时 → `.agents/skills/domain-modeling/SKILL.md`
+  - CLI 录菜或整理小程序端待整理收件箱时 → `.agents/skills/add-dish/SKILL.md`
 - **研发与排错纪律**：
   - 编写领域逻辑、解析器与云函数测试时 → `.agents/skills/tdd/SKILL.md`
   - 审查改动是否符合规范与需求时 → `.agents/skills/code-review/SKILL.md`

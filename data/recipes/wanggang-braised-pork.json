@@ -1,0 +1,27 @@
+{
+  "id": "wanggang-braised-pork",
+  "title": "王刚版家常红烧肉",
+  "category": "stew_soup",
+  "appliance": "pot",
+  "cookingParams": {
+    "duration": "小火慢炖 50 分钟"
+  },
+  "tags": ["下饭", "周末大菜"],
+  "status": "signature",
+  "ingredients": [
+    { "name": "带皮五花肉", "amount": "500g", "group": "main" },
+    { "name": "生姜", "amount": "5片", "group": "side" },
+    { "name": "大葱", "amount": "1段", "group": "side" },
+    { "name": "冰糖", "amount": "25g", "group": "seasoning" },
+    { "name": "生抽", "amount": "2勺", "group": "seasoning" },
+    { "name": "老抽", "amount": "半勺", "group": "seasoning" }
+  ],
+  "steps": [
+    { "order": 1, "description": "五花肉切麻将块，冷水下锅加葱姜料酒焯水，撇净浮沫后捞出沥干。" },
+    { "order": 2, "description": "热锅凉油小火炒冰糖至枣红色糖色，下五花肉翻炒均匀上色。" },
+    { "order": 3, "description": "加开水没过肉块，放葱姜与生抽老抽，小火加盖慢炖 50 分钟。" },
+    { "order": 4, "description": "最后转中大火收汁至汤汁浓亮即可出锅。" }
+  ],
+  "sourceRawText": "【美食作家王刚】红烧肉家常做法 https://www.bilibili.com/video/BV1example",
+  "familyNote": "按家里口味少放了 10g 冰糖，收汁别太干，留点汤拌米饭最香。"
+}

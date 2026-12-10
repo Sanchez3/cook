@@ -1,8 +1,10 @@
-import type { Category, Recipe, RecipeStatus } from './types'
+import { APPLIANCE_LABELS } from './constants'
+import type { Appliance, Category, Recipe, RecipeStatus } from './types'
 
 export interface RecipeFilter {
   keyword?: string
   category?: Category
+  appliance?: Appliance
   status?: RecipeStatus
   tag?: string
 }
@@ -13,6 +15,12 @@ function buildSearchCorpus(recipe: Recipe): string {
     ...recipe.tags,
     ...recipe.ingredients.map((item) => item.name),
   ]
+  if (recipe.appliance) {
+    parts.push(APPLIANCE_LABELS[recipe.appliance])
+  }
+  if (recipe.cookingParams?.temperature) {
+    parts.push(recipe.cookingParams.temperature)
+  }
   if (recipe.familyNote) {
     parts.push(recipe.familyNote)
   }
@@ -28,6 +36,9 @@ export function filterRecipes(recipes: readonly Recipe[], filter: RecipeFilter):
 
   const filtered = recipes.filter((recipe) => {
     if (filter.category && recipe.category !== filter.category) {
+      return false
+    }
+    if (filter.appliance && recipe.appliance !== filter.appliance) {
       return false
     }
     if (filter.status && recipe.status !== filter.status) {

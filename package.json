@@ -12,6 +12,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"config/**/*.ts\"",
     "test": "vitest run",
     "test:watch": "vitest",
+    "inbox:pull": "node scripts/sync-cloudbase.mjs pull-inbox",
+    "recipes:push": "node scripts/sync-cloudbase.mjs push-recipes",
     "prepare": "husky"
   },
   "dependencies": {

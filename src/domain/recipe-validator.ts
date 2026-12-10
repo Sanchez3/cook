@@ -1,10 +1,20 @@
 import { parseSourceText } from './source-parser'
-import type { Category, Ingredient, RecipeStatus, Source, Step } from './types'
+import type {
+  Appliance,
+  Category,
+  CookingParams,
+  Ingredient,
+  RecipeStatus,
+  Source,
+  Step,
+} from './types'
 
 export interface RecipeDraftInput {
   title: string
   coverFileId?: string
   category?: Category
+  appliance?: Appliance
+  cookingParams?: CookingParams
   tags?: string[]
   status?: RecipeStatus
   ingredients?: Ingredient[]
@@ -17,6 +27,8 @@ export interface NormalizedRecipeDraft {
   title: string
   coverFileId?: string
   category?: Category
+  appliance?: Appliance
+  cookingParams?: CookingParams
   tags: string[]
   status: RecipeStatus
   ingredients: Ingredient[]
@@ -26,6 +38,27 @@ export interface NormalizedRecipeDraft {
 }
 
 export type ValidationResult<T> = { ok: true; value: T } | { ok: false; error: string }
+
+function normalizeCookingParams(params?: CookingParams): CookingParams | undefined {
+  if (!params) {
+    return undefined
+  }
+  const temperature = params.temperature?.trim() || undefined
+  const duration = params.duration?.trim() || undefined
+  const rackOrMode = params.rackOrMode?.trim() || undefined
+  const preheat = typeof params.preheat === 'boolean' ? params.preheat : undefined
+
+  if (!temperature && !duration && !rackOrMode && preheat === undefined) {
+    return undefined
+  }
+
+  return {
+    ...(temperature ? { temperature } : {}),
+    ...(duration ? { duration } : {}),
+    ...(rackOrMode ? { rackOrMode } : {}),
+    ...(preheat !== undefined ? { preheat } : {}),
+  }
+}
 
 export function validateRecipeInput(
   input: RecipeDraftInput,
@@ -68,6 +101,7 @@ export function validateRecipeInput(
   const parsedSource = input.sourceRawText ? parseSourceText(input.sourceRawText) : null
   const familyNote = input.familyNote?.trim() || undefined
   const coverFileId = input.coverFileId?.trim() || undefined
+  const cookingParams = normalizeCookingParams(input.cookingParams)
 
   const value: NormalizedRecipeDraft = {
     title,
@@ -77,6 +111,8 @@ export function validateRecipeInput(
     steps,
     ...(coverFileId ? { coverFileId } : {}),
     ...(input.category ? { category: input.category } : {}),
+    ...(input.appliance ? { appliance: input.appliance } : {}),
+    ...(cookingParams ? { cookingParams } : {}),
     ...(parsedSource ? { source: parsedSource } : {}),
     ...(familyNote ? { familyNote } : {}),
   }

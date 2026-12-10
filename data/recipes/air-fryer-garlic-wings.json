@@ -1,0 +1,25 @@
+{
+  "id": "air-fryer-garlic-wings",
+  "title": "空气炸锅蒜香鸡翅",
+  "category": "baking_roast",
+  "appliance": "air_fryer",
+  "cookingParams": {
+    "temperature": "180°C",
+    "duration": "16 分钟",
+    "rackOrMode": "10分钟后翻面再烤6分钟",
+    "preheat": false
+  },
+  "tags": ["空气炸锅", "15分钟"],
+  "status": "to_try",
+  "ingredients": [
+    { "name": "鸡中翅", "amount": "10个", "group": "main" },
+    { "name": "蒜末", "amount": "2勺", "group": "side" },
+    { "name": "生抽", "amount": "1.5勺", "group": "seasoning" },
+    { "name": "蚝油", "amount": "1勺", "group": "seasoning" }
+  ],
+  "steps": [
+    { "order": 1, "description": "鸡翅两面划刀，加蒜末、生抽、蚝油抓匀腌制 30 分钟。" },
+    { "order": 2, "description": "空气炸锅 180°C 烤 10 分钟，翻面再烤 6 分钟至表皮金黄。" }
+  ],
+  "sourceRawText": "小红书收藏：空气炸锅免油蒜香鸡翅，周末试做"
+}

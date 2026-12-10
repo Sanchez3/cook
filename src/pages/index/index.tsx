@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Taro, { useDidShow } from '@tarojs/taro'
 import { Input, ScrollView, Text, View } from '@tarojs/components'
 import {
+  APPLIANCE_LABELS,
   CATEGORY_OPTIONS,
   filterRecipes,
   RECIPE_STATUS_OPTIONS,
@@ -15,12 +16,14 @@ import { RecipeCover } from '@/components/RecipeCover'
 import { StatusBadge } from '@/components/StatusBadge'
 import { isCloudModeEnabled } from '@/services/cloud'
 import { getCurrentHousehold } from '@/services/household-service'
+import { listCaptures } from '@/services/inbox-service'
 import { listRecipes } from '@/services/recipe-service'
 
 export default function IndexPage() {
   const [household, setHousehold] = useState<Household | null>(null)
   const [memberCount, setMemberCount] = useState(0)
   const [recipes, setRecipes] = useState<Recipe[]>([])
+  const [pendingCaptureCount, setPendingCaptureCount] = useState(0)
   const [loading, setLoading] = useState(true)
   const [keyword, setKeyword] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<Category | undefined>(undefined)
@@ -35,10 +38,12 @@ export default function IndexPage() {
       setHousehold(ctx.household)
       setMemberCount(ctx.members.length)
       if (ctx.household) {
-        const items = await listRecipes()
+        const [items, captures] = await Promise.all([listRecipes(), listCaptures()])
         setRecipes(items)
+        setPendingCaptureCount(captures.filter((c) => c.status === 'pending').length)
       } else {
         setRecipes([])
+        setPendingCaptureCount(0)
       }
     } catch (err) {
       Taro.showToast({
@@ -93,7 +98,7 @@ export default function IndexPage() {
       goToHousehold()
       return
     }
-    void Taro.navigateTo({ url: '/pages/recipe-form/index' })
+    void Taro.navigateTo({ url: '/pages/inbox/index' })
   }
 
   const goToDetail = (id: string) => {
@@ -139,7 +144,7 @@ export default function IndexPage() {
           <Text className="mr-2 text-sm text-kitchen-muted">🔍</Text>
           <Input
             className="flex-1 text-sm text-kitchen-ink"
-            placeholder="搜菜名、冰箱食材（如：土豆 牛腩）或标签"
+            placeholder="搜菜名、冰箱食材、烤箱/空气炸锅或标签"
             placeholderClass="text-kitchen-muted"
             value={keyword}
             onInput={(e) => setKeyword(e.detail.value)}
@@ -153,6 +158,18 @@ export default function IndexPage() {
             </View>
           ) : null}
         </View>
+
+        {pendingCaptureCount > 0 ? (
+          <View
+            className="mt-3 flex h-10 items-center justify-between rounded-2xl bg-kitchen-accent-soft px-4 active:opacity-80"
+            onClick={goToCreate}
+          >
+            <Text className="text-xs font-semibold text-kitchen-accent">
+              📥 收件箱有 {pendingCaptureCount} 条待整理素材，等 CLI AI 解析
+            </Text>
+            <Text className="text-xs text-kitchen-accent">查看 →</Text>
+          </View>
+        ) : null}
 
         {/* 分类横滑标签栏 */}
         <ScrollView scrollX className="mt-3.5 whitespace-nowrap">
@@ -315,9 +332,53 @@ export default function IndexPage() {
                 {recipe.coverFileId && recipe.source ? (
                   <View className="mb-2.5 flex items-center gap-2">
                     <PlatformPill platform={recipe.source.platform} />
+                    {recipe.appliance || recipe.cookingParams?.temperature ? (
+                      <View className="mb-2 flex flex-wrap items-center gap-1.5">
+                        {recipe.appliance ? (
+                          <View className="rounded-full bg-kitchen-accent-soft px-2.5 py-0.5">
+                            <Text className="text-xs font-semibold text-kitchen-accent">
+                              🔥 {APPLIANCE_LABELS[recipe.appliance]}
+                            </Text>
+                          </View>
+                        ) : null}
+                        {recipe.cookingParams?.temperature ? (
+                          <Text className="text-xs font-medium text-kitchen-ink">
+                            {recipe.cookingParams.temperature}
+                          </Text>
+                        ) : null}
+                        {recipe.cookingParams?.duration ? (
+                          <Text className="text-xs text-kitchen-muted">
+                            · {recipe.cookingParams.duration}
+                          </Text>
+                        ) : null}
+                      </View>
+                    ) : null}
+
                     {recipe.ingredients.length > 0 ? (
                       <Text className="text-xs text-kitchen-muted">
                         {recipe.ingredients.length} 项食材 · {recipe.steps.length} 步
+                      </Text>
+                    ) : null}
+                  </View>
+                ) : null}
+
+                {recipe.appliance || recipe.cookingParams?.temperature ? (
+                  <View className="mb-2 flex flex-wrap items-center gap-1.5">
+                    {recipe.appliance ? (
+                      <View className="rounded-full bg-kitchen-accent-soft px-2.5 py-0.5">
+                        <Text className="text-xs font-semibold text-kitchen-accent">
+                          🔥 {APPLIANCE_LABELS[recipe.appliance]}
+                        </Text>
+                      </View>
+                    ) : null}
+                    {recipe.cookingParams?.temperature ? (
+                      <Text className="text-xs font-medium text-kitchen-ink">
+                        {recipe.cookingParams.temperature}
+                      </Text>
+                    ) : null}
+                    {recipe.cookingParams?.duration ? (
+                      <Text className="text-xs text-kitchen-muted">
+                        · {recipe.cookingParams.duration}
                       </Text>
                     ) : null}
                   </View>

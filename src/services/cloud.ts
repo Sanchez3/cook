@@ -29,7 +29,7 @@ export interface CloudResponse<T> {
 }
 
 export async function callCloudFunction<T>(
-  name: 'household' | 'recipe',
+  name: 'household' | 'recipe' | 'inbox',
   data: Record<string, unknown>,
 ): Promise<T> {
   const response = await Taro.cloud.callFunction({

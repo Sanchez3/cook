@@ -1,6 +1,7 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
+    'pages/inbox/index',
     'pages/recipe-detail/index',
     'pages/recipe-form/index',
     'pages/household/index',

@@ -3,7 +3,7 @@
   "cloudfunctionRoot": "cloudfunctions/",
   "projectname": "family-cook",
   "description": "家庭菜谱微信小程序（Family Cook）",
-  "appid": "wx8b35cf3d6458fe94",
+  "appid": "wxae91e04e799cc461",
   "setting": {
     "urlCheck": true,
     "es6": false,
@@ -40,5 +40,6 @@
     "tabIndent": "insertSpaces",
     "tabSize": 2
   },
-  "simulatorPluginLibVersion": {}
+  "simulatorPluginLibVersion": {},
+  "isGameTourist": false
 }

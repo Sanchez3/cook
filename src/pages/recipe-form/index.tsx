@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react'
 import Taro, { useLoad } from '@tarojs/taro'
 import { Image, Input, Text, Textarea, View } from '@tarojs/components'
 import {
+  APPLIANCE_OPTIONS,
   CATEGORY_OPTIONS,
   INGREDIENT_GROUP_OPTIONS,
   parseSourceText,
   RECIPE_STATUS_OPTIONS,
   SOURCE_PLATFORM_LABELS,
   validateRecipeInput,
+  type Appliance,
   type Category,
   type Ingredient,
   type IngredientGroup,
@@ -27,6 +29,11 @@ export default function RecipeFormPage() {
   const [title, setTitle] = useState('')
   const [coverFileId, setCoverFileId] = useState<string | undefined>(undefined)
   const [category, setCategory] = useState<Category | undefined>(undefined)
+  const [appliance, setAppliance] = useState<Appliance | undefined>(undefined)
+  const [temperature, setTemperature] = useState('')
+  const [duration, setDuration] = useState('')
+  const [rackOrMode, setRackOrMode] = useState('')
+  const [preheat, setPreheat] = useState<boolean | undefined>(undefined)
   const [status, setStatus] = useState<RecipeStatus>('to_try')
   const [tagInput, setTagInput] = useState('')
   const [tags, setTags] = useState<string[]>([])
@@ -52,6 +59,11 @@ export default function RecipeFormPage() {
       setTitle(recipe.title)
       setCoverFileId(recipe.coverFileId)
       setCategory(recipe.category)
+      setAppliance(recipe.appliance)
+      setTemperature(recipe.cookingParams?.temperature ?? '')
+      setDuration(recipe.cookingParams?.duration ?? '')
+      setRackOrMode(recipe.cookingParams?.rackOrMode ?? '')
+      setPreheat(recipe.cookingParams?.preheat)
       setStatus(recipe.status)
       setTags(recipe.tags)
       setSourceRawText(recipe.source?.rawText ?? '')
@@ -153,6 +165,13 @@ export default function RecipeFormPage() {
       title,
       coverFileId,
       category,
+      appliance,
+      cookingParams: {
+        temperature,
+        duration,
+        rackOrMode,
+        preheat,
+      },
       tags,
       status,
       ingredients,
@@ -298,6 +317,76 @@ export default function RecipeFormPage() {
               )
             })}
           </View>
+
+          <Text className="mt-5 block text-xs font-bold text-kitchen-muted">主厨具（可选）</Text>
+          <View className="mt-2.5 flex flex-wrap gap-2">
+            {APPLIANCE_OPTIONS.map((item) => {
+              const active = appliance === item.value
+              return (
+                <View
+                  key={item.value}
+                  className={`flex h-9 items-center rounded-full px-3.5 active:opacity-80 ${
+                    active ? 'bg-kitchen-accent text-white' : 'bg-kitchen-bg text-kitchen-muted'
+                  }`}
+                  onClick={() => setAppliance(active ? undefined : item.value)}
+                >
+                  <Text className="text-xs font-medium">{item.label}</Text>
+                </View>
+              )
+            })}
+          </View>
+
+          {appliance === 'oven' || appliance === 'air_fryer' || appliance === 'pressure_cooker' ? (
+            <View className="mt-4 rounded-2xl bg-kitchen-bg p-3.5">
+              <Text className="block text-xs font-bold text-kitchen-ink">
+                🔥 烤箱 / 设备参数（可选）
+              </Text>
+              <View className="mt-2.5 flex gap-2">
+                <View className="flex h-10 flex-1 items-center rounded-xl bg-white px-3">
+                  <Input
+                    className="w-full text-sm text-kitchen-ink"
+                    placeholder="温度（如 上下火 200°C）"
+                    value={temperature}
+                    onInput={(e) => setTemperature(e.detail.value)}
+                  />
+                </View>
+                <View className="flex h-10 w-28 shrink-0 items-center rounded-xl bg-white px-3">
+                  <Input
+                    className="w-full text-sm text-kitchen-ink"
+                    placeholder="时长（25分钟）"
+                    value={duration}
+                    onInput={(e) => setDuration(e.detail.value)}
+                  />
+                </View>
+              </View>
+              <View className="mt-2 flex h-10 items-center rounded-xl bg-white px-3">
+                <Input
+                  className="w-full text-sm text-kitchen-ink"
+                  placeholder="层位/模式（如 中层 · 15分钟翻面）"
+                  value={rackOrMode}
+                  onInput={(e) => setRackOrMode(e.detail.value)}
+                />
+              </View>
+              <View className="mt-2.5 flex gap-2">
+                <View
+                  className={`flex h-8 items-center rounded-full px-3 ${
+                    preheat === true ? 'bg-kitchen-ink text-white' : 'bg-white text-kitchen-muted'
+                  }`}
+                  onClick={() => setPreheat(preheat === true ? undefined : true)}
+                >
+                  <Text className="text-xs font-medium">需提前预热</Text>
+                </View>
+                <View
+                  className={`flex h-8 items-center rounded-full px-3 ${
+                    preheat === false ? 'bg-kitchen-ink text-white' : 'bg-white text-kitchen-muted'
+                  }`}
+                  onClick={() => setPreheat(preheat === false ? undefined : false)}
+                >
+                  <Text className="text-xs font-medium">无需预热</Text>
+                </View>
+              </View>
+            </View>
+          ) : null}
 
           <Text className="mt-5 block text-xs font-bold text-kitchen-muted">标签（可选）</Text>
           <View className="mt-2.5 flex items-center gap-2">

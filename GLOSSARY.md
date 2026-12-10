@@ -36,10 +36,22 @@ _Avoid_: Link, Bookmark, Reference, 链接, 网址
 家人在实际做过某道 Recipe 后沉淀下来的本地化微调记录（如少糖、加蒜、火候修正或家人偏好）。
 _Avoid_: Comment, Review, Tip, 评论, 心得
 
+**Appliance（主厨具）**:
+制作 Recipe 所依赖的主要厨房设备（如炒锅、汤锅、烤箱、空气炸锅、电饭煲、高压锅、蒸锅），用于按设备筛选与展示火候参数。
+_Avoid_: Tool, Device, Machine, 工具, 电器
+
+**Cooking Params（火候/设备参数）**:
+面向烤箱、空气炸锅、高压锅等设备的结构化关键参数（如温度、时长、层位/模式、是否预热），在厨房详情页置顶高亮。
+_Avoid_: Settings, Config, OvenInfo, 配置
+
+**Capture（待整理素材）**:
+家人或本人在小程序端 1 秒随手丢进来的未结构化原始素材（分享口令、文字笔记或菜谱截图），暂存于收件箱（`inbox`）等待 CLI 端 AI 整理成正式 Recipe。
+_Avoid_: Draft, Temp, RawPost, 草稿, 临时记录
+
 ### 组织与状态
 
 **Category（分类）**:
-Recipe 的单选主类目，用于粗粒度归档（如家常炒菜、炖煮煲汤、凉拌小菜、主食面点、早餐快手、甜品饮品）。
+Recipe 的单选主类目，用于粗粒度归档（如家常炒菜、炖煮煲汤、烘焙烤制、凉拌小菜、主食面点、早餐快手、甜品饮品）。
 _Avoid_: Type, Folder, 分组, 频道
 
 **Tag（标签）**:

@@ -4,6 +4,7 @@ import { CATEGORY_LABELS, type Category } from '@/domain'
 const CATEGORY_COVER_BG: Record<Category, string> = {
   stir_fry: 'bg-gradient-to-br from-amber-100 via-orange-100 to-orange-200',
   stew_soup: 'bg-gradient-to-br from-orange-100 via-amber-100 to-rose-100',
+  baking_roast: 'bg-gradient-to-br from-orange-200 via-amber-100 to-yellow-100',
   cold_dish: 'bg-gradient-to-br from-emerald-100 via-teal-50 to-lime-100',
   staple: 'bg-gradient-to-br from-yellow-100 via-amber-50 to-orange-100',
   breakfast: 'bg-gradient-to-br from-amber-50 via-yellow-100 to-orange-100',
@@ -13,6 +14,7 @@ const CATEGORY_COVER_BG: Record<Category, string> = {
 const CATEGORY_ICON: Record<Category, string> = {
   stir_fry: '🍳',
   stew_soup: '🍲',
+  baking_roast: '🔥',
   cold_dish: '🥗',
   staple: '🍜',
   breakfast: '🥐',

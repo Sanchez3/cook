@@ -6,7 +6,17 @@ export type SourcePlatform =
   'douyin' | 'bilibili' | 'xiaohongshu' | 'xiachufang' | 'wechat_channels' | 'other'
 
 export type Category =
-  'stir_fry' | 'stew_soup' | 'cold_dish' | 'staple' | 'breakfast' | 'dessert_drink'
+  'stir_fry' | 'stew_soup' | 'baking_roast' | 'cold_dish' | 'staple' | 'breakfast' | 'dessert_drink'
+
+export type Appliance =
+  'wok' | 'pot' | 'oven' | 'air_fryer' | 'rice_cooker' | 'pressure_cooker' | 'steamer'
+
+export interface CookingParams {
+  temperature?: string
+  duration?: string
+  rackOrMode?: string
+  preheat?: boolean
+}
 
 export interface Household {
   id: string
@@ -49,6 +59,8 @@ export interface Recipe {
   title: string
   coverFileId?: string
   category?: Category
+  appliance?: Appliance
+  cookingParams?: CookingParams
   tags: string[]
   status: RecipeStatus
   ingredients: Ingredient[]
@@ -58,4 +70,19 @@ export interface Recipe {
   createdBy: string
   createdAt: number
   updatedAt: number
+}
+
+export type CaptureStatus = 'pending' | 'processed'
+
+export interface Capture {
+  id: string
+  householdId: string
+  rawText: string
+  imageFileIds: string[]
+  note?: string
+  status: CaptureStatus
+  linkedRecipeId?: string
+  createdBy: string
+  createdAt: number
+  processedAt?: number
 }
