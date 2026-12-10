@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import Taro, { useDidHide, useDidShow, useLoad, useUnload } from '@tarojs/taro'
-import { Text, View } from '@tarojs/components'
+import { Input, Text, View } from '@tarojs/components'
 import {
   APPLIANCE_LABELS,
   CATEGORY_LABELS,
+  computeScaleRatio,
+  formatScaledNumber,
   INGREDIENT_GROUP_LABELS,
   INGREDIENT_GROUP_OPTIONS,
+  parseIngredientAmount,
+  scaleIngredientAmount,
   SOURCE_PLATFORM_LABELS,
+  type Ingredient,
   type Recipe,
 } from '@/domain'
 import { PlatformPill } from '@/components/PlatformPill'
@@ -21,6 +26,10 @@ export default function RecipeDetailPage() {
   const [keepScreenOn, setKeepScreenOn] = useState(false)
   const [checkedIngredients, setCheckedIngredients] = useState<Record<string, boolean>>({})
   const [activeStepOrder, setActiveStepOrder] = useState<number | null>(null)
+  const [scaleRatio, setScaleRatio] = useState(1)
+  const [scaleAnchorLabel, setScaleAnchorLabel] = useState<string | null>(null)
+  const [scalingTarget, setScalingTarget] = useState<Ingredient | null>(null)
+  const [scalingInput, setScalingInput] = useState('')
 
   const disableKeepScreenOn = () => {
     setKeepScreenOn(false)
@@ -79,6 +88,38 @@ export default function RecipeDetailPage() {
       ...prev,
       [key]: !prev[key],
     }))
+  }
+
+  const applyQuickScale = (ratio: number) => {
+    setScaleRatio(ratio)
+    setScaleAnchorLabel(null)
+    setScalingTarget(null)
+  }
+
+  const openIngredientScaler = (item: Ingredient) => {
+    const parsed = parseIngredientAmount(item.amount)
+    if (!parsed.scalable || parsed.value === null) {
+      Taro.showToast({ title: '该项无具体数值，可点有克重的食材换算', icon: 'none' })
+      return
+    }
+    setScalingTarget(item)
+    setScalingInput(formatScaledNumber(parsed.value * scaleRatio))
+  }
+
+  const confirmIngredientScale = () => {
+    if (!scalingTarget) {
+      return
+    }
+    const actual = Number(scalingInput)
+    const nextRatio = computeScaleRatio(scalingTarget.amount, actual)
+    if (nextRatio === null) {
+      Taro.showToast({ title: '请输入大于 0 的数字', icon: 'none' })
+      return
+    }
+    const parsed = parseIngredientAmount(scalingTarget.amount)
+    setScaleRatio(nextRatio)
+    setScaleAnchorLabel(`${scalingTarget.name} ${formatScaledNumber(actual)}${parsed.unit}`)
+    setScalingTarget(null)
   }
 
   const copySource = async () => {
@@ -267,7 +308,7 @@ export default function RecipeDetailPage() {
           </View>
         ) : null}
 
-        {/* 食材备料清单 */}
+        {/* 食材备料清单（支持等比例换算 + 本地勾选） */}
         <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-center justify-between">
             <Text className="text-lg font-bold text-kitchen-ink">食材清单</Text>
@@ -277,6 +318,74 @@ export default function RecipeDetailPage() {
               </Text>
             ) : null}
           </View>
+
+          {recipe.ingredients.length > 0 ? (
+            <View className="mt-3">
+              <View className="flex flex-wrap items-center gap-2">
+                <Text className="text-xs text-kitchen-muted">分量换算</Text>
+                {[0.5, 1, 1.5, 2].map((ratio) => {
+                  const active = Math.abs(scaleRatio - ratio) < 1e-4 && !scaleAnchorLabel
+                  return (
+                    <View
+                      key={ratio}
+                      className={`flex h-7 items-center rounded-full px-3 active:opacity-80 ${
+                        active ? 'bg-kitchen-ink text-white' : 'bg-kitchen-bg text-kitchen-muted'
+                      }`}
+                      onClick={() => applyQuickScale(ratio)}
+                    >
+                      <Text className="text-xs font-semibold">{ratio}×</Text>
+                    </View>
+                  )
+                })}
+                {Math.abs(scaleRatio - 1) > 1e-4 ? (
+                  <View
+                    className="flex h-7 items-center rounded-full bg-kitchen-accent-soft px-3 active:opacity-80"
+                    onClick={() => applyQuickScale(1)}
+                  >
+                    <Text className="text-xs font-semibold text-kitchen-accent">恢复原配方</Text>
+                  </View>
+                ) : null}
+              </View>
+
+              <Text className="mt-2 block text-xs text-kitchen-muted">
+                {Math.abs(scaleRatio - 1) > 1e-4
+                  ? `当前按 ${formatScaledNumber(scaleRatio)}× 换算${scaleAnchorLabel ? `（基准：${scaleAnchorLabel}）` : ''} · 点击右侧用量可随时改实际克重`
+                  : '点击任意食材右侧用量（如 500g），按手头实际克重自动等比例换算'}
+              </Text>
+
+              {scalingTarget ? (
+                <View className="mt-3 rounded-2xl bg-kitchen-accent-soft p-3.5">
+                  <Text className="block text-xs font-bold text-kitchen-accent">
+                    按「{scalingTarget.name}」手头实际用量换算（原配方 {scalingTarget.amount}）
+                  </Text>
+                  <View className="mt-2.5 flex items-center gap-2">
+                    <View className="flex h-10 flex-1 items-center rounded-xl bg-white px-3">
+                      <Input
+                        type="digit"
+                        className="w-full text-sm font-semibold text-kitchen-ink"
+                        placeholder="输入实际数量"
+                        value={scalingInput}
+                        onInput={(e) => setScalingInput(e.detail.value)}
+                        onConfirm={confirmIngredientScale}
+                      />
+                    </View>
+                    <View
+                      className="flex h-10 shrink-0 items-center justify-center rounded-xl bg-kitchen-accent px-4 active:opacity-85"
+                      onClick={confirmIngredientScale}
+                    >
+                      <Text className="text-xs font-semibold text-white">换算全部</Text>
+                    </View>
+                    <View
+                      className="flex h-10 shrink-0 items-center justify-center rounded-xl bg-white px-3 active:opacity-75"
+                      onClick={() => setScalingTarget(null)}
+                    >
+                      <Text className="text-xs text-kitchen-muted">取消</Text>
+                    </View>
+                  </View>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
 
           {recipe.ingredients.length === 0 ? (
             <Text className="mt-3 block text-sm text-kitchen-muted">
@@ -301,13 +410,18 @@ export default function RecipeDetailPage() {
                     {items.map((item, idx) => {
                       const key = `${groupOpt.value}-${idx}-${item.name}`
                       const checked = Boolean(checkedIngredients[key])
+                      const scalable = parseIngredientAmount(item.amount).scalable
+                      const displayAmount = scaleIngredientAmount(item.amount, scaleRatio)
+                      const isScaled = Math.abs(scaleRatio - 1) > 1e-4 && scalable
                       return (
                         <View
                           key={key}
-                          className="flex min-h-11 items-center justify-between border-b border-kitchen-border/70 py-2.5 active:opacity-70"
-                          onClick={() => toggleIngredient(key)}
+                          className="flex min-h-11 items-center justify-between border-b border-kitchen-border/70 py-2.5"
                         >
-                          <View className="flex items-center gap-3">
+                          <View
+                            className="flex flex-1 items-center gap-3 active:opacity-70"
+                            onClick={() => toggleIngredient(key)}
+                          >
                             <View
                               className={`flex h-5 w-5 items-center justify-center rounded-full border ${
                                 checked
@@ -327,13 +441,31 @@ export default function RecipeDetailPage() {
                               {item.name}
                             </Text>
                           </View>
-                          <Text
-                            className={`text-sm ${
-                              checked ? 'text-kitchen-muted line-through' : 'text-kitchen-muted'
+
+                          <View
+                            className={`ml-2 flex items-center gap-1.5 rounded-xl px-2.5 py-1 active:opacity-75 ${
+                              scalable ? 'bg-kitchen-bg' : ''
                             }`}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              openIngredientScaler(item)
+                            }}
                           >
-                            {item.amount}
-                          </Text>
+                            <Text
+                              className={`text-sm ${
+                                checked
+                                  ? 'text-kitchen-muted line-through'
+                                  : isScaled
+                                    ? 'font-bold text-kitchen-accent'
+                                    : 'font-medium text-kitchen-ink'
+                              }`}
+                            >
+                              {displayAmount}
+                            </Text>
+                            {isScaled ? (
+                              <Text className="text-xs text-kitchen-muted">原{item.amount}</Text>
+                            ) : null}
+                          </View>
                         </View>
                       )
                     })}
