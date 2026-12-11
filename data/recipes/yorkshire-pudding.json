@@ -1,0 +1,41 @@
+{
+  "id": "yorkshire-pudding",
+  "title": "约克郡布丁",
+  "category": "baking_roast",
+  "appliance": "oven",
+  "cookingParams": {
+    "temperature": "上下火 220°C",
+    "duration": "15 分钟",
+    "rackOrMode": "中层 · 模具倒油先预热冒微烟",
+    "preheat": true
+  },
+  "tags": ["烤箱", "烘焙", "西餐", "快手"],
+  "status": "regular",
+  "ingredients": [
+    { "name": "面粉", "amount": "85g", "group": "main" },
+    { "name": "鸡蛋", "amount": "2个", "group": "main" },
+    { "name": "牛奶", "amount": "100g", "group": "main" },
+    { "name": "植物油（模具预热用）", "amount": "适量", "group": "side" },
+    { "name": "盐", "amount": "少许", "group": "seasoning" }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "description": "将 85g 面粉、2 个鸡蛋、100g 牛奶和少许盐搅拌至顺滑无颗粒的面糊，静置松弛 15~20 分钟。"
+    },
+    {
+      "order": 2,
+      "description": "烤箱上下火 220°C 预热；在烤模/马芬盘每个格底倒少量植物油，放入烤箱一起预热 5~8 分钟至油滚烫。"
+    },
+    {
+      "order": 3,
+      "description": "快速取出滚烫模具，倒入约 1/2~2/3 满的面糊（听到滋啦声最好），立刻送回烤箱中层。"
+    },
+    {
+      "order": 4,
+      "description": "220°C 烤 15 分钟至充分膨胀金黄，烤制全程不要开烤箱门，避免热气散失塌陷。"
+    }
+  ],
+  "sourceRawText": "厨房手写便条：约布丁 85g粉 蛋2x 牛奶100g 220°C 15min",
+  "familyNote": "按便条固定比例 85g 粉 + 2 蛋 + 100g 牛奶；想做多份可以直接点食材右侧用量等比例换算。烤制途中千万别开炉门。"
+}

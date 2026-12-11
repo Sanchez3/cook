@@ -1,0 +1,36 @@
+{
+  "id": "scallion-oil-noodles",
+  "title": "葱油拌面（4:1:1 料汁）",
+  "category": "staple",
+  "appliance": "wok",
+  "tags": ["面条", "快手", "黄金比例", "下饭"],
+  "status": "regular",
+  "ingredients": [
+    { "name": "面条", "amount": "2人份", "group": "main" },
+    { "name": "小葱", "amount": "1大把", "group": "side" },
+    { "name": "食用油", "amount": "适量", "group": "side" },
+    { "name": "生抽", "amount": "4勺", "group": "seasoning" },
+    { "name": "老抽", "amount": "1勺", "group": "seasoning" },
+    { "name": "白糖", "amount": "1勺", "group": "seasoning" }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "description": "小葱洗净彻底擦干水分切长段；按 4:1:1 比例提前调好料汁（生抽 4 勺 + 老抽 1 勺 + 白糖 1 勺拌匀）。"
+    },
+    {
+      "order": 2,
+      "description": "冷锅冷油下葱段，全程小火慢熬至葱段焦黄干香（别熬焦发苦），捞出焦葱备用或留锅。"
+    },
+    {
+      "order": 3,
+      "description": "关火稍降温后倒入调好的 4:1:1 料汁，再开小火煮至冒泡融糖，熬成香浓葱油酱。"
+    },
+    {
+      "order": 4,
+      "description": "另起锅煮熟面条捞出沥干，淋上葱油酱拌匀，铺上酥香葱段即可开吃。"
+    }
+  ],
+  "sourceRawText": "厨房手写便条：葱油拌面 4生抽 1老抽 1糖",
+  "familyNote": "黄金料汁比例就是 生抽4 : 老抽1 : 糖1，人多时直接点详情页倍率（如 1.5× / 2×）一键换算。"
+}

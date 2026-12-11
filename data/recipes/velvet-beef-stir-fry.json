@@ -1,0 +1,38 @@
+{
+  "id": "velvet-beef-stir-fry",
+  "title": "滑炒牛肉（腌肉与料汁公式）",
+  "category": "stir_fry",
+  "appliance": "wok",
+  "tags": ["牛肉", "万能公式", "下饭", "快手"],
+  "status": "regular",
+  "ingredients": [
+    { "name": "牛肉", "amount": "300g", "group": "main" },
+    { "name": "料酒（腌肉）", "amount": "1勺", "group": "seasoning" },
+    { "name": "葱姜水/葱段（腌肉）", "amount": "适量", "group": "side" },
+    { "name": "胡椒粉（腌肉）", "amount": "少许", "group": "seasoning" },
+    { "name": "淀粉（腌肉）", "amount": "1勺", "group": "side" },
+    { "name": "食用油（封油）", "amount": "1勺", "group": "side" },
+    { "name": "酱油/生抽（料汁）", "amount": "适量", "group": "seasoning" },
+    { "name": "料酒（料汁）", "amount": "适量", "group": "seasoning" },
+    { "name": "白糖（料汁）", "amount": "少许", "group": "seasoning" },
+    { "name": "味精（料汁）", "amount": "少许", "group": "seasoning" },
+    { "name": "蚝油（料汁）", "amount": "1勺", "group": "seasoning" },
+    { "name": "盐（料汁）", "amount": "少许", "group": "seasoning" }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "description": "牛肉逆纹切薄片，按「料 + 葱 + 胡 + 粉 + 油」顺序抓匀腌制 15 分钟：先加料酒、葱、胡椒粉抓粘，再放淀粉锁水，最后淋油封住。"
+    },
+    {
+      "order": 2,
+      "description": "提前按「酱 + 料 + 糖 + 味 + 蚝 + 盐」调好炒菜料汁备用（可加少许清水化开）。"
+    },
+    {
+      "order": 3,
+      "description": "热锅凉油大火快炒滑散牛肉至刚变色盛出；另炒配菜后倒回牛肉，沿锅边淋入料汁大火翻炒均匀即可出锅。"
+    }
+  ],
+  "sourceRawText": "厨房手写便条：牛：料+葱+胡+粉+油；汁：酱+料+糖+味+耗+盐",
+  "familyNote": "家里通用炒牛肉口诀：腌肉「料葱胡粉油」，料汁「酱料糖味蚝盐」，配青椒、芹菜、洋葱都能直接套。"
+}

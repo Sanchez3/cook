@@ -1,0 +1,39 @@
+{
+  "id": "steamed-pork-rice-flour",
+  "title": "家常粉蒸肉",
+  "category": "stew_soup",
+  "appliance": "steamer",
+  "cookingParams": {
+    "duration": "1 小时 30 分钟",
+    "rackOrMode": "大火上汽后转中火慢蒸"
+  },
+  "tags": ["蒸菜", "硬菜", "下饭"],
+  "status": "regular",
+  "ingredients": [
+    { "name": "五花肉", "amount": "500g", "group": "main" },
+    { "name": "蒸肉米粉", "amount": "1袋", "group": "main" },
+    { "name": "红腐乳", "amount": "2块", "group": "seasoning" },
+    { "name": "红糖", "amount": "适量", "group": "seasoning" },
+    { "name": "白胡椒粉", "amount": "适量", "group": "seasoning" },
+    { "name": "五香粉（带麻味/花椒粉）", "amount": "适量", "group": "seasoning" },
+    { "name": "生抽", "amount": "适量", "group": "seasoning" },
+    { "name": "老抽", "amount": "适量", "group": "seasoning" },
+    { "name": "食用油", "amount": "适量", "group": "side" }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "description": "五花肉切厚片，加入压碎的 2 块腐乳、红糖、白胡椒粉、五香粉（麻）、生抽、老抽与少许油抓匀腌制入味。"
+    },
+    {
+      "order": 2,
+      "description": "倒入蒸肉米粉抓匀让每片肉裹满米粉，若偏干可少量多次淋点清水或油润湿米粉。"
+    },
+    {
+      "order": 3,
+      "description": "码入深盘/碗中（底部可垫土豆或红薯块），上蒸锅大火烧开后转中火蒸 1 小时 30 分钟至肥而不腻、入口即化。"
+    }
+  ],
+  "sourceRawText": "厨房手写便条：粉蒸肉 腐乳x2+红糖+白胡+五香(麻)+生+老抽+油 1h30",
+  "familyNote": "必须蒸够 1 小时 30 分钟肉才软糯化渣；蒸锅水记得一次加足，中途别烧干。"
+}

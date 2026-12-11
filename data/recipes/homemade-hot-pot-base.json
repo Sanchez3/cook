@@ -1,0 +1,40 @@
+{
+  "id": "homemade-hot-pot-base",
+  "title": "自制火锅底料（HOT POT）",
+  "category": "stew_soup",
+  "appliance": "pot",
+  "tags": ["火锅", "麻辣", "周末聚餐", "自制底料"],
+  "status": "regular",
+  "ingredients": [
+    { "name": "猪油", "amount": "2勺", "group": "main" },
+    { "name": "豆瓣酱", "amount": "适量", "group": "main" },
+    { "name": "大葱", "amount": "适量", "group": "side" },
+    { "name": "生姜", "amount": "2块", "group": "side" },
+    { "name": "干辣椒", "amount": "适量", "group": "side" },
+    { "name": "花椒", "amount": "1把", "group": "seasoning" },
+    { "name": "八角", "amount": "3个", "group": "seasoning" },
+    { "name": "蚝油", "amount": "1勺", "group": "seasoning" },
+    { "name": "醪糟", "amount": "2勺", "group": "seasoning" },
+    { "name": "黄冰糖", "amount": "适量", "group": "seasoning" }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "description": "备齐香料与底料：大葱切段、生姜拍散或切片，花椒和干辣椒可提前温水稍泡沥干防炒糊。"
+    },
+    {
+      "order": 2,
+      "description": "锅中下 2 勺猪油融化，小火下大葱、生姜、花椒 1 把、八角 3 个、干辣椒慢慢煸出复合香气。"
+    },
+    {
+      "order": 3,
+      "description": "加入豆瓣酱小火炒出红油，再放 1 勺蚝油、2 勺醪糟和黄冰糖翻炒融合提鲜增醇。"
+    },
+    {
+      "order": 4,
+      "description": "冲入开水或高汤煮沸 10~15 分钟激发出底味，即可开涮。"
+    }
+  ],
+  "sourceRawText": "厨房手写便条：HOT POT 猪2勺 蚝油x1 大葱 花椒1把 八角3个 姜x2 干辣椒 豆瓣酱 醪糟x2 黄冰糖",
+  "familyNote": "灵魂是 2 勺猪油 + 2 勺醪糟 + 1 勺蚝油 + 黄冰糖，炒豆瓣酱与干辣椒时全程保持小火别炒焦。"
+}
