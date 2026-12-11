@@ -6,7 +6,7 @@
   "cookingParams": {
     "temperature": "上下火 220°C",
     "duration": "15 分钟",
-    "rackOrMode": "中层 · 模具倒油先预热冒微烟",
+    "rackOrMode": "中层 · 模具放黄油先预热融化冒微烟",
     "preheat": true
   },
   "tags": ["烤箱", "烘焙", "西餐", "快手"],
@@ -15,7 +15,7 @@
     { "name": "面粉", "amount": "85g", "group": "main" },
     { "name": "鸡蛋", "amount": "2个", "group": "main" },
     { "name": "牛奶", "amount": "100g", "group": "main" },
-    { "name": "植物油（模具预热用）", "amount": "适量", "group": "side" },
+    { "name": "黄油（模具预热用）", "amount": "适量", "group": "side" },
     { "name": "盐", "amount": "少许", "group": "seasoning" }
   ],
   "steps": [
@@ -25,7 +25,7 @@
     },
     {
       "order": 2,
-      "description": "烤箱上下火 220°C 预热；在烤模/马芬盘每个格底倒少量植物油，放入烤箱一起预热 5~8 分钟至油滚烫。"
+      "description": "烤箱上下火 220°C 预热；在烤模/马芬盘每个格底放一小块黄油，放入烤箱一起预热至黄油融化滚烫。"
     },
     {
       "order": 3,
