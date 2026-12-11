@@ -1,67 +1,37 @@
+import Taro from '@tarojs/taro'
 import { Image, Text, View } from '@tarojs/components'
-import { CATEGORY_LABELS, type Category } from '@/domain'
-
-const CATEGORY_COVER_BG: Record<Category, string> = {
-  stir_fry: 'bg-gradient-to-br from-amber-100 via-orange-100 to-orange-200',
-  stew_soup: 'bg-gradient-to-br from-orange-100 via-amber-100 to-rose-100',
-  baking_roast: 'bg-gradient-to-br from-orange-200 via-amber-100 to-yellow-100',
-  cold_dish: 'bg-gradient-to-br from-emerald-100 via-teal-50 to-lime-100',
-  staple: 'bg-gradient-to-br from-yellow-100 via-amber-50 to-orange-100',
-  breakfast: 'bg-gradient-to-br from-amber-50 via-yellow-100 to-orange-100',
-  dessert_drink: 'bg-gradient-to-br from-rose-100 via-pink-50 to-amber-100',
-}
-
-const CATEGORY_ICON: Record<Category, string> = {
-  stir_fry: '🍳',
-  stew_soup: '🍲',
-  baking_roast: '🔥',
-  cold_dish: '🥗',
-  staple: '🍜',
-  breakfast: '🥐',
-  dessert_drink: '🍮',
-}
 
 interface RecipeCoverProps {
-  title: string
-  coverFileId?: string
-  category?: Category
-  size?: 'card' | 'hero'
+  coverFileId: string
 }
 
-export function RecipeCover({ title, coverFileId, category, size = 'card' }: RecipeCoverProps) {
-  const heightClass = size === 'hero' ? 'h-56' : 'h-32'
-
-  if (coverFileId) {
-    return (
-      <Image src={coverFileId} mode="aspectFill" lazyLoad className={`w-full ${heightClass}`} />
-    )
+export function RecipeCover({ coverFileId }: RecipeCoverProps) {
+  const handlePreview = () => {
+    void Taro.previewImage({
+      current: coverFileId,
+      urls: [coverFileId],
+    })
   }
 
-  const bgClass = category
-    ? CATEGORY_COVER_BG[category]
-    : 'bg-gradient-to-br from-orange-100 via-amber-50 to-stone-200'
-  const icon = category ? CATEGORY_ICON[category] : '🍽️'
-  const label = category ? CATEGORY_LABELS[category] : '自家菜谱'
-
   return (
-    <View
-      className={`relative flex w-full flex-col justify-between overflow-hidden px-5 py-4 ${heightClass} ${bgClass}`}
-    >
-      <View className="flex items-center justify-between">
-        <View className="rounded-full bg-white/75 px-3 py-1">
-          <Text className="text-xs font-medium text-kitchen-ink">{label}</Text>
-        </View>
-        <Text className={size === 'hero' ? 'text-4xl' : 'text-3xl'}>{icon}</Text>
-      </View>
+    <View className="relative overflow-hidden px-5 pt-4 pb-6">
+      {/* iPhone 氛围毛玻璃背景层：提取照片主色调并柔和融进页面底色 */}
+      <Image
+        src={coverFileId}
+        mode="aspectFill"
+        className="absolute inset-0 h-full w-full scale-125 opacity-60 blur-2xl"
+      />
+      <View className="absolute inset-0 bg-gradient-to-b from-white/25 via-kitchen-bg/55 to-kitchen-bg" />
 
-      <View className="mt-auto">
-        <Text
-          className={`block font-bold tracking-tight text-kitchen-ink ${
-            size === 'hero' ? 'text-2xl' : 'text-lg'
-          }`}
-        >
-          {title}
-        </Text>
+      {/* 居中悬浮清晰实拍卡片（点击全屏看大图） */}
+      <View
+        className="relative overflow-hidden rounded-3xl bg-kitchen-surface shadow-lg active:opacity-95"
+        onClick={handlePreview}
+      >
+        <Image src={coverFileId} mode="aspectFill" className="block h-60 w-full" />
+        <View className="absolute right-3 bottom-3 rounded-full bg-black/45 px-3 py-1">
+          <Text className="text-xs font-medium text-white">点击查看大图</Text>
+        </View>
       </View>
     </View>
   )

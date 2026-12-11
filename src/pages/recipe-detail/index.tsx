@@ -190,16 +190,11 @@ export default function RecipeDetailPage() {
 
   return (
     <View className="min-h-screen bg-kitchen-bg pb-28 text-kitchen-ink">
-      {/* 顶部沉浸式封面 */}
-      <RecipeCover
-        title={recipe.title}
-        coverFileId={recipe.coverFileId}
-        category={recipe.category}
-        size="hero"
-      />
+      {/* 有实拍图时展示 iPhone 氛围毛玻璃分层封面；无图直接直奔主体 */}
+      {recipe.coverFileId ? <RecipeCover coverFileId={recipe.coverFileId} /> : null}
 
-      {/* 圆角浮层主体 */}
-      <View className="relative -mt-5 flex flex-col gap-4 rounded-t-3xl bg-kitchen-bg px-4 pt-5">
+      {/* 主体内容区 */}
+      <View className={`flex flex-col gap-4 px-4 ${recipe.coverFileId ? 'pt-0' : 'pt-4'}`}>
         {/* 标题与快捷厨房工具条 */}
         <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
           <View className="flex items-start justify-between gap-2">
