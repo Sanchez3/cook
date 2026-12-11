@@ -3,36 +3,53 @@
   "title": "小炒黄牛肉",
   "category": "stir_fry",
   "appliance": "wok",
-  "tags": ["小炒黄牛肉", "牛肉", "下饭", "快手"],
+  "cookingParams": {
+    "duration": "全程猛火快炒约 2 分钟"
+  },
+  "tags": ["小炒黄牛肉", "湘菜", "牛肉", "下饭", "快手"],
   "status": "regular",
   "ingredients": [
-    { "name": "黄牛肉", "amount": "300g", "group": "main" },
+    { "name": "黄牛肉（吊龙/里脊）", "amount": "300g", "group": "main" },
+    { "name": "香芹（小芹菜）", "amount": "1把", "group": "side" },
+    { "name": "大蒜", "amount": "5瓣", "group": "side" },
+    { "name": "生姜", "amount": "1小块", "group": "side" },
+    { "name": "小米辣", "amount": "4个", "group": "side" },
+    { "name": "泡椒（野山椒）", "amount": "6个", "group": "side" },
+    { "name": "香菜（不吃可省）", "amount": "1小把", "group": "side" },
+    { "name": "葱（腌肉用）", "amount": "适量", "group": "side" },
+    { "name": "淀粉（腌肉用）", "amount": "1勺", "group": "side" },
+    { "name": "食用油（封油用）", "amount": "1勺", "group": "side" },
     { "name": "料酒（腌肉）", "amount": "1勺", "group": "seasoning" },
-    { "name": "葱（腌肉）", "amount": "适量", "group": "side" },
     { "name": "胡椒粉（腌肉）", "amount": "少许", "group": "seasoning" },
-    { "name": "淀粉（腌肉）", "amount": "1勺", "group": "side" },
-    { "name": "食用油（封油）", "amount": "1勺", "group": "side" },
-    { "name": "酱油/生抽（料汁）", "amount": "适量", "group": "seasoning" },
-    { "name": "料酒（料汁）", "amount": "适量", "group": "seasoning" },
+    { "name": "生抽/酱油（料汁）", "amount": "1.5勺", "group": "seasoning" },
+    { "name": "料酒（料汁）", "amount": "1勺", "group": "seasoning" },
+    { "name": "蚝油（料汁）", "amount": "1勺", "group": "seasoning" },
     { "name": "白糖（料汁）", "amount": "少许", "group": "seasoning" },
     { "name": "味精（料汁）", "amount": "少许", "group": "seasoning" },
-    { "name": "蚝油（料汁）", "amount": "1勺", "group": "seasoning" },
     { "name": "盐（料汁）", "amount": "少许", "group": "seasoning" }
   ],
   "steps": [
     {
       "order": 1,
-      "description": "黄牛肉逆纹切薄片，按便条公式「料 + 葱 + 胡 + 粉 + 油」抓匀腌制 15 分钟：先加料酒、葱、胡椒粉抓粘，再放淀粉锁水，最后淋油封住。"
+      "description": "备菜：黄牛肉逆纹切薄片；香芹洗净切 3cm 长段，大蒜拍碎切末，生姜切末，小米辣和泡椒切圈，香菜切段备用。"
     },
     {
       "order": 2,
-      "description": "按便条公式「酱 + 料 + 糖 + 味 + 蚝 + 盐」提前调好小炒料汁备用。"
+      "description": "按便条腌牛肉（料 + 葱 + 胡 + 粉 + 油）：牛肉加 1 勺料酒、葱、少许胡椒粉顺时针抓拌至发粘吸汁，再放 1 勺淀粉抓匀锁水，最后淋 1 勺油封住静置 15 分钟。"
     },
     {
       "order": 3,
-      "description": "热锅宽油大火将腌好的黄牛肉快速滑炒至刚变色盛出；锅留底油爆香蒜末、小米辣/泡椒与芹菜段，倒回牛肉沿锅边淋入料汁大火快炒 15 秒出锅。"
+      "description": "按便条调料汁（酱 + 料 + 糖 + 味 + 蚝 + 盐）：小碗中提前调好生抽、料酒、白糖、味精、蚝油、盐（可加 1 勺清水化开），开炒前备在手边。"
+    },
+    {
+      "order": 4,
+      "description": "猛火滑炒牛肉：热锅宽油烧至六成热，下腌好的黄牛肉大火快速划散，炒至七八分熟刚变色（约 15~20 秒）立刻盛出，防止炒老。"
+    },
+    {
+      "order": 5,
+      "description": "爆香合炒出锅：锅留底油大火爆香姜末、蒜末、小米辣和泡椒，下香芹段大火快炒约 30 秒至断生，倒回黄牛肉、沿锅边淋入料汁猛火翻炒 15 秒，关火撒香菜段拌匀立刻出锅。"
     }
   ],
   "sourceRawText": "厨房手写便条：牛：料+葱+胡+粉+油；汁：酱+料+糖+味+耗+盐",
-  "familyNote": "小炒黄牛肉专属口诀：腌肉「料葱胡粉油」，料汁「酱料糖味蚝盐」，全程猛火快炒牛肉才嫩不老。"
+  "familyNote": "小炒黄牛肉专属口诀：腌肉「料葱胡粉油」，料汁「酱料糖味蚝盐」。关键是料汁必须提前调好、全程猛火快炒，牛肉刚变色就盛出才嫩滑。"
 }
