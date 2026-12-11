@@ -8,7 +8,7 @@
   "ingredients": [
     { "name": "面条", "amount": "2人份", "group": "main" },
     { "name": "小葱", "amount": "1大把", "group": "side" },
-    { "name": "食用油", "amount": "适量", "group": "side" },
+    { "name": "食用油（稍宽）", "amount": "适量", "group": "side" },
     { "name": "生抽", "amount": "4勺", "group": "seasoning" },
     { "name": "老抽", "amount": "1勺", "group": "seasoning" },
     { "name": "白糖", "amount": "1勺", "group": "seasoning" }
@@ -16,11 +16,11 @@
   "steps": [
     {
       "order": 1,
-      "description": "小葱洗净彻底擦干水分切长段；按 4:1:1 比例提前调好料汁（生抽 4 勺 + 老抽 1 勺 + 白糖 1 勺拌匀）。"
+      "description": "小葱洗净彻底擦干水分，葱白和葱绿分开切长段；按 4:1:1 比例提前调好料汁（生抽 4 勺 + 老抽 1 勺 + 白糖 1 勺拌匀）。"
     },
     {
       "order": 2,
-      "description": "冷锅冷油下葱段，全程小火慢熬至葱段焦黄干香（别熬焦发苦），捞出焦葱备用或留锅。"
+      "description": "冷锅多放一点油，先下葱白小火慢熬至微软出香，再下葱绿全程小火熬至焦黄干香（别熬焦发苦），捞出焦葱备用。"
     },
     {
       "order": 3,

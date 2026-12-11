@@ -6,7 +6,7 @@
   "cookingParams": {
     "temperature": "上下火 220°C",
     "duration": "15 分钟",
-    "rackOrMode": "中层 · 模具放黄油先预热融化冒微烟",
+    "rackOrMode": "中层 · 模具放黄油预热至融化起泡滚烫（别烧焦）",
     "preheat": true
   },
   "tags": ["烤箱", "烘焙", "西餐", "快手"],

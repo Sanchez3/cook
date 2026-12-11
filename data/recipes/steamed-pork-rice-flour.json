@@ -12,6 +12,7 @@
   "ingredients": [
     { "name": "五花肉", "amount": "500g", "group": "main" },
     { "name": "蒸肉米粉", "amount": "1袋", "group": "main" },
+    { "name": "土豆或红薯（垫底，可选）", "amount": "1个", "group": "side" },
     { "name": "红腐乳", "amount": "2块", "group": "seasoning" },
     { "name": "红糖", "amount": "适量", "group": "seasoning" },
     { "name": "白胡椒粉", "amount": "适量", "group": "seasoning" },

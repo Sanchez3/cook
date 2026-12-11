@@ -28,6 +28,17 @@ description: Parse raw recipe materials (share links, text notes, screenshots, o
    - 更新 `data/recipes/index.ts`（或由脚本重新生成导出列表），确保本地体验模式立即可见。
 3. **强制校验**：
    - 执行 `pnpm test`（会自动校验 `data/recipes/*.json` 全部通过 `validateRecipeInput` 且 `id` 无重复）。
+
+## 录菜质量自检（写入 JSON 前必须逐项核对）
+
+- **食材 ↔ 步骤双向对齐**：步骤中出现的每一种主料、配菜、垫底菜、油脂与调料，必须全部列入 `ingredients`（确保备菜汇总不漏买）；`ingredients` 中的每一项也必须在步骤中体现用法。
+- **模糊项先确认、不替用户拍板**：遇到手写连笔、括号缩写（如 `(炒)`）、歧义量词（`x2` 是片/块/勺）或关键缺省（黄油 vs 植物油、奶油是否加糖），先简短确认再落盘，绝不臆造。
+- **烹饪常识与火候顺序**：
+  - 区分油脂烟点（如黄油预热至融化起泡滚烫即可，避免写「烧冒烟」）；
+  - 易焦香辛料后下或分步（熬葱油先下葱白再下葱绿；炒底料先炒葱姜豆瓣酱再下泡过的花椒干辣椒）；
+  - 猛火快炒菜品前置「备菜切配 → 腌制 → 提前调料汁」步骤，避免开火后手忙脚乱。
+- **用量格式兼容等比例换算**：有明确数值的食材统一使用阿拉伯数字 + 单位（如 `300g`、`2个`、`1.5勺`、`半勺`），避免写「三个」「两百克」导致换算引擎跳过。
+
 4. **同步云端（如已配置环境）**：
    - 若已配置 CloudBase 同步环境变量（`CLOUDBASE_ENV_ID`、`TENCENT_SECRET_ID`、`TENCENT_SECRET_KEY`、`HOUSEHOLD_ID`），执行 `pnpm recipes:push` 幂等写入云端 `recipes` 集合并标记对应 `inbox` 为 `processed`。
    - 若尚未配置云端同步凭证，明确提示用户菜谱已落盘本地并可通过 `pnpm build:weapp` 预览，待开通云开发后一键 `pnpm recipes:push` 即可全量同步。
