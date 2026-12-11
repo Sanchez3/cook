@@ -3,6 +3,7 @@ import {
   validateRecipeInput,
   type Capture,
   type Household,
+  type MealSession,
   type Member,
   type Recipe,
 } from '@/domain'
@@ -16,6 +17,7 @@ export interface MockState {
   members: Member[]
   recipes: Recipe[]
   captures: Capture[]
+  meals: MealSession[]
 }
 
 function buildSeedRecipes(householdId: string, createdBy: string, now: number): Recipe[] {
@@ -68,6 +70,7 @@ function createInitialMockState(): MockState {
     members: [member, partner],
     recipes: buildSeedRecipes(household.id, member.openId, now),
     captures: [],
+    meals: [],
   }
 }
 
@@ -99,7 +102,11 @@ export function readMockState(): MockState {
         }
       }
 
-      const syncedState: MockState = { ...raw, recipes: mergedRecipes }
+      const syncedState: MockState = {
+        ...raw,
+        recipes: mergedRecipes,
+        meals: Array.isArray(raw.meals) ? raw.meals : [],
+      }
       memoryFallback = syncedState
       return syncedState
     }

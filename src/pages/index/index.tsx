@@ -99,6 +99,14 @@ export default function IndexPage() {
     void Taro.navigateTo({ url: '/pages/household/index' })
   }
 
+  const goToMeals = () => {
+    if (!household) {
+      goToHousehold()
+      return
+    }
+    void Taro.navigateTo({ url: '/pages/meal-list/index' })
+  }
+
   const goToCreate = () => {
     if (!household) {
       goToHousehold()
@@ -127,13 +135,23 @@ export default function IndexPage() {
             ) : null}
           </View>
 
-          <View
-            className="flex h-8 items-center gap-1 rounded-full bg-kitchen-surface px-3 shadow-xs active:opacity-75"
-            onClick={goToHousehold}
-          >
-            <Text className="text-xs font-medium text-kitchen-ink">
-              {household ? '家庭空间' : '去设置'}
-            </Text>
+          <View className="flex items-center gap-2">
+            {household ? (
+              <View
+                className="flex h-8 items-center rounded-full bg-kitchen-accent-soft px-3 active:opacity-75"
+                onClick={goToMeals}
+              >
+                <Text className="text-xs font-semibold text-kitchen-accent">请客点菜</Text>
+              </View>
+            ) : null}
+            <View
+              className="flex h-8 items-center gap-1 rounded-full bg-kitchen-surface px-3 shadow-xs active:opacity-75"
+              onClick={goToHousehold}
+            >
+              <Text className="text-xs font-medium text-kitchen-ink">
+                {household ? '家庭' : '去设置'}
+              </Text>
+            </View>
           </View>
         </View>
 

@@ -5,6 +5,9 @@ export default defineAppConfig({
     'pages/recipe-detail/index',
     'pages/recipe-form/index',
     'pages/household/index',
+    'pages/meal-list/index',
+    'pages/meal-create/index',
+    'pages/meal-order/index',
   ],
   window: {
     backgroundTextStyle: 'dark',

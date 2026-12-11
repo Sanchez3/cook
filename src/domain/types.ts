@@ -86,3 +86,52 @@ export interface Capture {
   createdAt: number
   processedAt?: number
 }
+
+export type MealSessionStatus = 'open' | 'locked' | 'archived'
+
+export interface MenuRecipeSnapshot {
+  id: string
+  title: string
+  coverFileId?: string
+  category?: Category
+  appliance?: Appliance
+  cookingParams?: CookingParams
+  tags: string[]
+  status: RecipeStatus
+  ingredients: Ingredient[]
+}
+
+export interface OrderRequester {
+  guestId: string
+  guestName: string
+}
+
+export interface OrderItem {
+  recipeId: string
+  requesters: OrderRequester[]
+  addedByChef?: boolean
+  removedByChef?: boolean
+  chefRemovalReason?: string
+}
+
+export interface GuestNote {
+  guestId: string
+  guestName: string
+  note: string
+  updatedAt: number
+}
+
+export interface MealSession {
+  id: string
+  householdId: string
+  title: string
+  status: MealSessionStatus
+  recommendedLimit?: number
+  menuRecipes: MenuRecipeSnapshot[]
+  orderItems: OrderItem[]
+  guestNotes: GuestNote[]
+  chefNote?: string
+  createdBy: string
+  createdAt: number
+  updatedAt: number
+}

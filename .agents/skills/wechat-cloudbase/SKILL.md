@@ -23,6 +23,7 @@ description: WeChat CloudBase (cloud functions, cloud database, cloud storage) p
 - `members`：`_id`、`openId`（唯一索引）、`householdId`（索引）、`nickname`、`avatarFileId`、`joinedAt`
 - `recipes`：`_id`、`householdId`（联合索引：`householdId + updatedAt`、`householdId + status`、`householdId + category`）、`title`、`coverFileId`、`category`、`appliance`、`cookingParams`、`tags`、`status`、`ingredients`、`steps`、`source`、`familyNote`、`createdBy`、`createdAt`、`updatedAt`
 - `inbox`：`_id`、`householdId`（联合索引：`householdId + status + createdAt`）、`rawText`、`imageFileIds`、`note`、`status`（`'pending' | 'processed'`）、`linkedRecipeId`、`createdBy`、`createdAt`、`processedAt`
+- `meals`：`_id`、`householdId`（索引）、`title`、`status`（`'open' | 'locked' | 'archived'`）、`recommendedLimit`、`menuRecipes`（主厨开放给访客的只读菜谱快照数组）、`orderItems`（按 `recipeId` 聚合的 `OrderItem` 数组）、`guestNotes`、`chefNote`、`createdBy`、`createdAt`、`updatedAt`
 
 ## 云存储图片管理
 

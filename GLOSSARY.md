@@ -61,3 +61,21 @@ _Avoid_: Label, Keyword, 关键词
 **Recipe Status（菜谱状态）**:
 标识一道 Recipe 在本家庭中的实战熟练度，取值为「待试做」「常做」或「拿手菜」。
 _Avoid_: State, Progress, 收藏状态, 进度
+
+### 请客与朋友点菜
+
+**Meal Session（饭局）**:
+一次独立的聚餐或请客点菜活动，包含主厨开放给朋友点的菜谱清单、建议菜数上限、状态（`点菜中` / `已拍板` / `已归档`）以及大家的点菜结果。
+_Avoid_: Party, Event, Room, 活动, 菜单房间
+
+**Guest（访客）**:
+通过微信分享卡片进入某场 Meal Session 的外部朋友，仅拥有该场饭局的浏览与点菜权限，不归属 Household，也不能编辑或查看家庭私密菜谱库。
+_Avoid_: Visitor, Friend, TempUser, 外部用户
+
+**Order Item（点菜项）**:
+某道 Recipe 在一场 Meal Session 中的聚合点单状态，记录所有想吃该菜的点菜人（避免同菜重复）、是否为主厨加菜，以及是否被主厨在审单时移出并附带微调说明。
+_Avoid_: Vote, CartItem, Selection, 投票, 购物车
+
+**Guest Note（忌口备注）**:
+访客在某场 Meal Session 中留下的口味偏好或忌口说明（如「微辣」「不吃香菜」），在主厨审单与备菜视图中统一汇总展示。
+_Avoid_: Comment, Message, 留言, 评论
