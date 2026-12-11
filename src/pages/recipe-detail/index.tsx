@@ -188,15 +188,20 @@ export default function RecipeDetailPage() {
 
   const checkedCount = Object.values(checkedIngredients).filter(Boolean).length
 
+  const hasBackdrop = Boolean(recipe.coverFileId)
+  const cardSurfaceClass = hasBackdrop
+    ? 'rounded-3xl bg-white/85 p-5 shadow-sm backdrop-blur-md'
+    : 'rounded-3xl bg-kitchen-surface p-5 shadow-sm'
+
   return (
-    <View className="min-h-screen bg-kitchen-bg pb-28 text-kitchen-ink">
-      {/* 有实拍图时展示 iPhone 氛围毛玻璃分层封面；无图直接直奔主体 */}
+    <View className="relative min-h-screen bg-kitchen-bg pb-28 text-kitchen-ink">
+      {/* iPhone 桌面风格：有实拍图时直接作为全屏虚化氛围壁纸 */}
       {recipe.coverFileId ? <RecipeCover coverFileId={recipe.coverFileId} /> : null}
 
-      {/* 主体内容区 */}
-      <View className={`flex flex-col gap-4 px-4 ${recipe.coverFileId ? 'pt-0' : 'pt-4'}`}>
+      {/* 主体内容区（半透明毛玻璃卡片浮于虚化壁纸之上） */}
+      <View className="relative z-10 flex flex-col gap-4 px-4 pt-4">
         {/* 标题与快捷厨房工具条 */}
-        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+        <View className={cardSurfaceClass}>
           <View className="flex items-start justify-between gap-2">
             <Text className="flex-1 text-2xl font-bold tracking-tight text-kitchen-ink">
               {recipe.title}
@@ -251,7 +256,7 @@ export default function RecipeDetailPage() {
 
         {/* 烤箱 / 厨具核心参数卡（一臂距离一眼看清温度与时间） */}
         {recipe.appliance || recipe.cookingParams ? (
-          <View className="rounded-3xl bg-kitchen-ink p-5 text-white shadow-sm">
+          <View className="rounded-3xl bg-kitchen-ink/90 p-5 text-white shadow-sm backdrop-blur-md">
             <View className="flex items-center justify-between">
               <Text className="text-xs font-semibold text-orange-300">
                 🔥{' '}
@@ -295,7 +300,7 @@ export default function RecipeDetailPage() {
 
         {/* 自家备注（暖色手账便签风格） */}
         {recipe.familyNote ? (
-          <View className="rounded-3xl border-l-4 border-kitchen-accent bg-kitchen-accent-soft p-4 shadow-xs">
+          <View className="rounded-3xl border-l-4 border-kitchen-accent bg-kitchen-accent-soft/90 p-4 shadow-xs backdrop-blur-md">
             <Text className="block text-xs font-bold text-kitchen-accent">自家口味备注</Text>
             <Text className="mt-1.5 block text-base leading-relaxed text-kitchen-ink">
               {recipe.familyNote}
@@ -304,7 +309,7 @@ export default function RecipeDetailPage() {
         ) : null}
 
         {/* 食材备料清单（支持等比例换算 + 本地勾选） */}
-        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+        <View className={cardSurfaceClass}>
           <View className="flex items-center justify-between">
             <Text className="text-lg font-bold text-kitchen-ink">食材清单</Text>
             {recipe.ingredients.length > 0 ? (
@@ -472,7 +477,7 @@ export default function RecipeDetailPage() {
         </View>
 
         {/* 做法步骤（大字号一臂可读） */}
-        <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+        <View className={cardSurfaceClass}>
           <View className="flex items-center justify-between">
             <Text className="text-lg font-bold text-kitchen-ink">做法步骤</Text>
             <Text className="text-xs text-kitchen-muted">
@@ -523,7 +528,7 @@ export default function RecipeDetailPage() {
 
         {/* 原视频口令溯源 */}
         {recipe.source ? (
-          <View className="rounded-3xl bg-kitchen-surface p-5 shadow-sm">
+          <View className={cardSurfaceClass}>
             <View className="flex items-center justify-between">
               <Text className="text-xs font-bold text-kitchen-muted">原视频溯源</Text>
               <PlatformPill platform={recipe.source.platform} />
@@ -539,7 +544,7 @@ export default function RecipeDetailPage() {
       </View>
 
       {/* 底部操作栏（标准 48pt = h-12） */}
-      <View className="fixed right-0 bottom-0 left-0 border-t border-kitchen-border/80 bg-kitchen-surface/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+      <View className="fixed right-0 bottom-0 left-0 z-20 border-t border-kitchen-border/80 bg-kitchen-surface/90 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] backdrop-blur-md">
         <View className="flex gap-3">
           <View
             className="flex h-12 items-center justify-center rounded-2xl bg-kitchen-bg px-5 active:opacity-75"
