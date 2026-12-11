@@ -8,7 +8,7 @@ import {
 } from '@/domain'
 import { REPOSITORY_RECIPES } from '../../data/recipes'
 
-const STORAGE_KEY = 'family_cook_mock_state_v2'
+const STORAGE_KEY = 'family_cook_mock_state_v3'
 
 export interface MockState {
   household: Household | null
