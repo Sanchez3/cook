@@ -6,6 +6,7 @@ import scallionOilNoodles from './scallion-oil-noodles.json'
 import steamedPorkRiceFlour from './steamed-pork-rice-flour.json'
 import velvetBeefStirFry from './velvet-beef-stir-fry.json'
 import homemadeHotPotBase from './homemade-hot-pot-base.json'
+import meatySteamedFlowerRolls from './meaty-steamed-flower-rolls.json'
 
 export interface RecipeSeedFile extends RecipeDraftInput {
   id: string
@@ -13,6 +14,7 @@ export interface RecipeSeedFile extends RecipeDraftInput {
 }
 
 export const REPOSITORY_RECIPES: ReadonlyArray<RecipeSeedFile> = [
+  meatySteamedFlowerRolls as RecipeSeedFile,
   {
     ...(beginnerNakedCake as RecipeSeedFile),
     coverFileId: beginnerNakedCakeCover,

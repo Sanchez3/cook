@@ -1,0 +1,53 @@
+{
+  "id": "meaty-steamed-flower-rolls",
+  "title": "多肉花卷",
+  "category": "staple",
+  "appliance": "steamer",
+  "cookingParams": {
+    "duration": "大火蒸 15 分钟 · 关火焖 3~5 分钟",
+    "rackOrMode": "二次醒发至轻盈后上锅蒸"
+  },
+  "tags": ["花卷", "肉龙", "主食", "面点", "蒸锅"],
+  "status": "to_try",
+  "ingredients": [
+    { "name": "面粉（面团）", "amount": "400g", "group": "main" },
+    { "name": "五花肉馅", "amount": "250g", "group": "main" },
+    { "name": "温水（化酵母用）", "amount": "200g", "group": "side" },
+    { "name": "酵母", "amount": "4g", "group": "side" },
+    { "name": "姜蓉", "amount": "5g", "group": "side" },
+    { "name": "小葱（剪葱花）", "amount": "2根", "group": "side" },
+    { "name": "白糖（面团用）", "amount": "5g", "group": "seasoning" },
+    { "name": "白胡椒粉", "amount": "0.5g", "group": "seasoning" },
+    { "name": "盐（一平茶勺）", "amount": "3g", "group": "seasoning" },
+    { "name": "鸡精（一平茶勺）", "amount": "3g", "group": "seasoning" },
+    { "name": "白糖（馅料用，2/3茶勺）", "amount": "2g", "group": "seasoning" },
+    { "name": "生抽（一勺）", "amount": "10g", "group": "seasoning" },
+    { "name": "蚝油（一勺）", "amount": "20g", "group": "seasoning" },
+    { "name": "老抽（半勺）", "amount": "5g", "group": "seasoning" },
+    { "name": "甜面酱（一满勺，可用豆瓣酱替代）", "amount": "30g", "group": "seasoning" }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "description": "和面发酵：4g 酵母用 200g 温水化开，倒入 400g 面粉和 5g 白糖中，揉成表面无干粉的光滑面团，盖好温暖处发酵至约 2 倍大。"
+    },
+    {
+      "order": 2,
+      "description": "调肉馅：250g 五花肉馅加入 5g 姜蓉、0.5g 白胡椒粉、3g 盐、3g 鸡精、2g 白糖、10g 生抽、20g 蚝油、5g 老抽和 30g 甜面酱，朝同一个方向搅打至混合上劲；2 根小葱剪成葱花，等抹馅前再拌入肉馅。"
+    },
+    {
+      "order": 3,
+      "description": "擀片抹馅：醒发好的面团移至案板揉搓排气，擀成一个大长方形面片；将拌好葱花的肉馅均匀抹在面片上（边缘留少许白边方便收口），从长边卷成长条。"
+    },
+    {
+      "order": 4,
+      "description": "切剂醒发绕花卷：用锯切手法切成两指宽的小剂子（锯着切、不要一刀压到底，且尽量切双数）；两两叠放在一起，盖保鲜膜松弛醒发 10 分钟后拉长扭绕成花卷。"
+    },
+    {
+      "order": 5,
+      "description": "二次醒发蒸熟：花卷码入蒸锅留足间距，盖盖二次醒发 15~20 分钟至明显变胖变轻；开大火烧开后蒸 15 分钟，关火焖 3~5 分钟再开盖防回缩。"
+    }
+  ],
+  "sourceRawText": "小红书图文菜谱（小红书号：1547232536）：多肉花卷",
+  "familyNote": "家里没有甜面酱可用豆瓣酱/黄豆酱替代；葱花务必抹馅前再拌入避免出水；切剂子要锯着切不要一刀切到底；所有配料均精确到克，可在详情页按肉馅或面粉克重直接等比例换算。"
+}
